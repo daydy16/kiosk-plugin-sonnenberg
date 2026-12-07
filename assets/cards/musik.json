@@ -15,13 +15,13 @@
   "children": [
    {
     "type": "stack",
-    "width": 172,
-    "height": 172,
+    "width": "=config.cover ?? 172",
+    "height": "=config.cover ?? 172",
     "children": [
      {
       "type": "box",
-      "width": 172,
-      "height": 172,
+      "width": "=config.cover ?? 172",
+      "height": "=config.cover ?? 172",
       "radius": 20,
       "fill": "skin.box",
       "align": "center",
@@ -36,8 +36,8 @@
       "type": "image",
       "visible": "=(entity.state == 'playing' || entity.state == 'paused') && entity.attributes.entity_picture != null",
       "src": "=entity.attributes.entity_picture",
-      "width": 172,
-      "height": 172,
+      "width": "=config.cover ?? 172",
+      "height": "=config.cover ?? 172",
       "fit": "cover",
       "radius": 20
      }

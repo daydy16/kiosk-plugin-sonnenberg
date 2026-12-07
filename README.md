@@ -1,44 +1,59 @@
 # Sonnenberg Kiosk – Kiosk-Satellite-Plugin (ohne Code)
 
-Skin + Karten für die **nativen Dashboards** von Kiosk Satellite (ab 2026.12.3), nachgebaut nach den button-card-Entwürfen (`kiosk-entwuerfe`, Palette `ks_dark`). Läuft ohne WebView. Seit 07.12.2026 auf der Küche (T550) und dem Arbeitszimmer-Panel (NSPanel Pro 2, 480×480).
+Skin + Karten für die **nativen Dashboards** von Kiosk Satellite (ab 2026.12.3), nachgebaut nach den button-card-Entwürfen (`kiosk-entwuerfe`, Palette `ks_dark`). Läuft ohne WebView, deutlich flüssiger und mit rund 100–300 MB weniger RAM pro Gerät.
+
+## Geräte (Stand 07.12.2026, alle auf v0.1.8)
+
+| Gerät | IP | Dashboard (Datei) | Start-URL | Rollback-Start-URL |
+|---|---|---|---|---|
+| Echo Show 8 Wohnzimmer (Fleet-Leader, 1280×800) | <geraet> | `wohnzimmer.dashboard.json` | `ks://dashboard/wohnzimmer` | `http://<home-assistant>:8123/kiosk-entwuerfe/echo` |
+| Küche T550 (1024×768) | <geraet> | `kueche.dashboard.json` | `ks://dashboard/kueche` | Skin `default` + altes Dashboard aus git |
+| NSPanel Pro 2 Arbeitszimmer (480×480) | <geraet> | `arbeitszimmer.dashboard.json` | `ks://dashboard/arbeitszimmer` | `http://<home-assistant>:8123/kiosk-entwuerfe/panel` |
+
+Skin-Pref überall `plugin:sonnenberg-kiosk/sonnenberg`, Hintergrund `theme`, UI/Text 100 %.
+Fleet: Native Dashboards teilt der Leader nur für die Ids in `fleet.json` (`kueche`); Plugins und Design-Prefs teilt die Fleet nicht → pro Gerät installieren.
+
+## Skin und Karten
 
 - Skin `sonnenberg`: Poppins, Karten `rgba(255,255,255,.065)` ohne Rand, an = Bernstein-Tönung, Verlauf `#272b33 → #0f1013`. Hell-Variante = `ks_light`.
 - Karten (`plugin:sonnenberg-kiosk/<key>`):
-  - `uhr` (rahmenlos),
-  - `temperaturen` (Draußen-Pille + Heizungs-Kapsel −/+, setzt `climate.set_temperature` direkt),
+  - `uhr` (rahmenlos; `groesse`, `datum_groesse`, `ausrichtung` start|center, `senkrecht` start|center|end),
+  - `temperaturen` (Draußen-Pille; optional Drinnen-Pille `innen` (Sensor), Heizungs-Kapsel −/+ `entity` (setzt `climate.set_temperature` direkt), Heizlüfter-Knopf `luefter`; `draussen_text`, `ausrichtung`),
   - `vorhersage` (5 Tage),
-  - `licht` (Knopf mit Glow per Radialverlauf; Blur ist auf dem T550 aus),
-  - `musik` (Cover + Vor/Play/Weiter),
-  - `musik-knopf` (runder Play/Pause-Knopf wie `licht`, zeigt den Titel),
-  - `zurueck` (Pfeil zu einer anderen Ansicht, `ziel` = z. B. `ks://dashboard/arbeitszimmer/start`),
-  - `abstand` (unsichtbarer Platzhalter, um Spalten auszurichten).
-- Einstellungen: `uhr`/`temperaturen` haben `ausrichtung` (start|center), `uhr` hat `senkrecht` (start|center|end), `licht`/`musik-knopf` haben `knopf` (Durchmesser, Standard 64) und `schrift`. `temperaturen` hat optional `luefter` (runder Knopf für einen Heizlüfter, toggelt per `homeassistant.toggle`) und `draussen_text`. `musik-knopf` hat `halten_ziel`: Langes Drücken öffnet diese Ansicht statt des More-Info (im Leerlauf zeigt das More-Info nur „Leerlauf“, keine Steuerung).
-- Ansichten wechseln: `ks://dashboard/<dashboard>/<view-path>`; Unteransichten mit `"subview": true`.
-- Karten-Keys: nur Kleinbuchstaben, Ziffern, Bindestrich (kein `_`, sonst „Invalid or duplicate dashboard card key“). Setting-Keys dagegen mit `_`.
-- `kueche.dashboard.json` = Dashboard der Küche (liegt auf Echo **und** Küche, die Fleet teilt native Dashboards; Leader = Echo).
-- `arbeitszimmer.dashboard.json` = Panel (nur auf dem Panel, nicht in der Fleet-Liste). Start-URL `ks://dashboard/arbeitszimmer`; Rollback: `http://<home-assistant>:8123/kiosk-entwuerfe/panel`.
+  - `licht` (Knopf mit Glow per Radialverlauf; `knopf`, `schrift`; Blur gibt es auf dem T550 nicht),
+  - `musik-knopf` (runder Play/Pause-Knopf, zeigt den Titel; `halten_ziel`: langes Drücken öffnet diese Ansicht, denn das More-Info zeigt im Leerlauf nur „Leerlauf“),
+  - `szene` (Pille mit Symbol, `homeassistant.turn_on` auf Szene/Skript; `schrift`, `symbol_groesse`),
+  - `musik` (Cover + Vor/Play/Weiter; `cover`),
+  - `zurueck` (Pfeil zu einer anderen Ansicht, `ziel`),
+  - `abstand` (unsichtbarer Platzhalter).
+- Ansichten wechseln: `ks://dashboard/<dashboard>/<view-path>`; Unteransichten mit `"subview": true` (Beispiel: Panel → Musik).
+- Karten-Keys nur `a-z0-9-` (kein `_`, sonst „Invalid or duplicate dashboard card key“). Setting-Keys dagegen mit `_`. Zahlen-Settings ganzzahlig. Pro Skin eine Schrift.
+- Template-Doku: SDK `docs/dashboard-skins.md`, `docs/dashboard-cards.md` (github.com/jxlarrea/kiosk-satellite-plugins).
 
-## Bauen und installieren
+## Bauen
 
 ```sh
 python3 tools/pack.py            # → dist/sonnenberg-kiosk-<version>.zip
 ```
 
-`tools/pack.py` packt wie `tools/build.py` aus dem SDK (Manifest, LICENSE, `assets/`), braucht aber kein Java/Android-SDK. Version im Manifest hochzählen.
+`tools/pack.py` packt wie `tools/build.py` aus dem SDK (Manifest, LICENSE, `assets/`), ohne Java/Android-SDK. Version im Manifest hochzählen.
 
-Installieren (bis es ein GitHub-Repo mit Release-Workflow gibt): ZIP nach `/sdcard/Download`, dann am Kiosk **Einstellungen → Plugin-Manager → Aus ZIP installieren → Vertrauen und installieren**. Per adb: Hold-Modus an, Bildschirmschoner aus, dann
-`python3 tools/tapui.py "swipe:3,384,500,384,250" "Einstellungen" "swipe:200,650,200,150,400" ×4 "Plugin-Manager" "Aus ZIP installieren" "<zip>" "Vertrauen und installieren"`.
-Ein Update ersetzt das Plugin direkt, ohne App-Neustart.
-- Am Panel: Menü per Wisch vom linken Rand im **leeren Bereich** (y≈420; auf Karten schaltet der Wisch sonst womöglich etwas), `KIOSK=<geraet>:5555`. Im Plugin-Manager war „Plugins aktivieren“ ab Werk aus. Die Android-Dateiauswahl nimmt dort keine Tipper auf die Datei an → suchen, dann per Tab/Pfeil links/Enter wählen.
-- Neue Plugins kommen deaktiviert an → Schalter am Eintrag einschalten.
+## Installieren / aktualisieren (per ZIP, adb root)
 
-Skin/Größe: `tools/set-skin-prefs.sh plugin:sonnenberg-kiosk/sonnenberg theme 100 100` auf dem Gerät (root). Erst editieren, dann force-stop, denn die App ist Home-Launcher und startet sofort neu.
+Das Repo ist privat (Dave, 07.12.). Kiosk installiert aus GitHub nur **öffentliche** Repos mit Release aus GitHub Actions → solange privat: ZIP.
 
-## Repo
+1. Hold-Modus des Geräts an (`switch.<gerät>_hold_mode`), Bildschirmschoner aus.
+2. ZIP nach `/sdcard/Download/`, dann `tools/geraete/az-install.sh <zipname-ohne-.zip>` (Panel) bzw. `echo-install.sh` (Echo) → Bestätigen „Vertrauen und installieren“. Küche: Menü per Wisch bei y≈630, Dateiauswahl nimmt dort Tipper an.
+3. Neue Plugins kommen deaktiviert an → Schalter am Eintrag einschalten. Updates behalten den Status.
+4. Hold-Modus aus.
 
-Privat (Dave, 07.12.): `daydy16/kiosk-plugin-sonnenberg`. Kiosk installiert aus GitHub nur **öffentliche** Repos mit Release aus GitHub Actions, deshalb bleibt die Installation per ZIP, solange das Repo privat ist.
+Fallen:
+- Menü-Wisch vom linken Rand nur im **leeren Bereich** unter den Karten (Panel y≈466, Echo y≈770), sonst wischt man über Kacheln.
+- Panel/Echo: Die Android-Dateiauswahl ignoriert Tipper auf die Datei → suchen, dann Tab, Tab, Pfeil links, Enter (steckt in den Skripten).
+- Am Panel war „Plugins aktivieren“ ab Werk aus.
 
-## Später
+## Dashboard / Prefs ändern
 
-- Eigenes GitHub-Repo mit dem Release-Workflow aus dem SDK (`.github/workflows/build.yml`). Dann Installation über „Plugin hinzufügen“ mit Updates, auch für Echo und Arbeitszimmer.
-- Templates-Doku: SDK `docs/dashboard-skins.md`, `docs/dashboard-cards.md` (github.com/jxlarrea/kiosk-satellite-plugins).
+- Dashboard: `tools/geraete/deploy-{az,echo,kueche}.sh` (Datei nach `files/dashboards/`, Owner = App-uid, `restorecon`, App neu starten). Dashboards werden nur beim App-Start gelesen.
+- Neustart: **`kill -9 $(pidof me.jxl.kiosk_satellite)`**, nicht `am force-stop` – das greift am Echo nicht (App läuft weiter und schreibt ihre alten Prefs zurück).
+- Prefs (`shared_prefs/FlutterSharedPreferences.xml`, root-sed): erst editieren, dann **sofort** kill -9. Die App schreibt die Datei bei jeder Einstellungsänderung komplett neu (z. B. Plugin-Schalter, Einstellungen schließen). `tools/set-skin-prefs.sh` macht das für die Design-Prefs; Start-URL per sed auf `flutter.ks.browser.start_url`.

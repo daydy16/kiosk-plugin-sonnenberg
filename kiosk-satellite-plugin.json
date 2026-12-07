@@ -3,7 +3,7 @@
  "apiVersion": 1,
  "id": "sonnenberg-kiosk",
  "name": "Sonnenberg Kiosk",
- "version": "0.1.6",
+ "version": "0.1.8",
  "minAndroidSdk": 24,
  "minAppVersion": "2026.12.3",
  "description": "Skin und Karten im Stil der Sonnenberg-Kiosk-Entwuerfe: grosse Uhr, Temperatur-Pillen, Vorhersage, Licht-Kacheln, Musik. Kein Code.",
@@ -109,7 +109,7 @@
      {
       "key": "entity",
       "type": "entity",
-      "name": "Heizung",
+      "name": "Heizung (Kapsel, optional)",
       "domains": [
        "climate"
       ]
@@ -120,6 +120,14 @@
       "name": "Wetter",
       "domains": [
        "weather"
+      ]
+     },
+     {
+      "key": "innen",
+      "type": "entity",
+      "name": "Innentemperatur (Pille, optional)",
+      "domains": [
+       "sensor"
       ]
      },
      {
@@ -296,6 +304,59 @@
     ]
    },
    {
+    "key": "szene",
+    "name": "Szene",
+    "description": "Pille mit Symbol, startet eine Szene oder ein Skript.",
+    "icon": "mdi:palette-outline",
+    "group": "controls",
+    "template": "cards/szene.json",
+    "size": {
+     "columns": 4,
+     "rows": 1
+    },
+    "settings": [
+     {
+      "key": "entity",
+      "type": "entity",
+      "name": "Szene oder Skript",
+      "domains": [
+       "scene",
+       "script"
+      ]
+     },
+     {
+      "key": "label",
+      "type": "text",
+      "name": "Name",
+      "placeholder": "Vom Geraet"
+     },
+     {
+      "key": "icon",
+      "type": "icon",
+      "name": "Symbol",
+      "default": "mdi:palette-outline"
+     },
+     {
+      "key": "schrift",
+      "type": "number",
+      "name": "Schriftgroesse",
+      "min": 10,
+      "max": 32,
+      "step": 1,
+      "default": 19
+     },
+     {
+      "key": "symbol_groesse",
+      "type": "number",
+      "name": "Symbolgroesse",
+      "min": 14,
+      "max": 48,
+      "step": 1,
+      "default": 30
+     }
+    ]
+   },
+   {
     "key": "musik",
     "name": "Musik",
     "description": "Cover, Titel, Interpret und Vor/Play/Weiter.",
@@ -320,6 +381,15 @@
       "type": "text",
       "name": "Raum (wenn nichts laeuft)",
       "placeholder": "Kueche"
+     },
+     {
+      "key": "cover",
+      "type": "number",
+      "name": "Covergroesse",
+      "min": 80,
+      "max": 260,
+      "step": 2,
+      "default": 172
      }
     ]
    },

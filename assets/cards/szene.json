@@ -1,0 +1,41 @@
+{
+ "type": "box",
+ "shell": false,
+ "fill": "skin.card",
+ "radius": 36,
+ "padding": [
+  0,
+  22,
+  0,
+  22
+ ],
+ "align": "start",
+ "tap": {
+  "action": "perform-action",
+  "perform_action": "homeassistant.turn_on",
+  "target": {
+   "entity_id": "=entity.id"
+  }
+ },
+ "child": {
+  "type": "row",
+  "gap": 14,
+  "align": "center",
+  "fill": true,
+  "children": [
+   {
+    "type": "icon",
+    "icon": "=config.icon ?? card.icon",
+    "size": "=config.symbol_groesse ?? 30",
+    "color": "skin.primary"
+   },
+   {
+    "type": "text",
+    "text": "=config.label ?? card.name",
+    "size": "=config.schrift ?? 19",
+    "weight": "medium",
+    "max_lines": 1
+   }
+  ]
+ }
+}

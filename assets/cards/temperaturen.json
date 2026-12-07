@@ -52,6 +52,46 @@
    "type": "box",
    "height": 56,
    "radius": 28,
+   "fill": "skin.card",
+   "padding": [
+    0,
+    18,
+    0,
+    14
+   ],
+   "align": "center",
+   "child": {
+    "type": "row",
+    "gap": 10,
+    "align": "center",
+    "children": [
+     {
+      "type": "icon",
+      "icon": "mdi:home-thermometer-outline",
+      "size": 26,
+      "color": "skin.muted"
+     },
+     {
+      "type": "text",
+      "text": "=num(state(config.innen)) == null ? '–' : str(round(num(state(config.innen)))) + '°'",
+      "size": 24,
+      "weight": "medium"
+     },
+     {
+      "type": "text",
+      "text": "Drinnen",
+      "size": 14,
+      "color": "skin.muted",
+      "visible": "=config.draussen_text ?? true"
+     }
+    ]
+   },
+   "visible": "=config.innen != null && config.innen != ''"
+  },
+  {
+   "type": "box",
+   "height": 56,
+   "radius": 28,
    "padding": 5,
    "animate": 250,
    "fill": "=entity.attributes.hvac_action == 'heating' ? alpha(skin.primary, 0.16) : skin.card",
@@ -154,7 +194,8 @@
       }
      }
     ]
-   }
+   },
+   "visible": "=config.entity != null && config.entity != ''"
   },
   {
    "type": "box",
