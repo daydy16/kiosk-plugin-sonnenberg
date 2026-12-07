@@ -1,0 +1,7 @@
+{
+ "type": "spacer",
+ "shell": false,
+ "tap": {
+  "action": "none"
+ }
+}

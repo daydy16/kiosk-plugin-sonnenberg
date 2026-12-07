@@ -1,0 +1,159 @@
+{
+ "type": "row",
+ "shell": false,
+ "fill": true,
+ "gap": 10,
+ "align": "center",
+ "justify": "start",
+ "tap": {
+  "action": "none"
+ },
+ "children": [
+  {
+   "type": "box",
+   "height": 56,
+   "radius": 28,
+   "fill": "skin.card",
+   "padding": [
+    0,
+    18,
+    0,
+    14
+   ],
+   "align": "center",
+   "child": {
+    "type": "row",
+    "gap": 10,
+    "align": "center",
+    "children": [
+     {
+      "type": "icon",
+      "icon": "=state(config.wetter) == 'clear-night' ? 'mdi:weather-night' : (state(config.wetter) == 'cloudy' ? 'mdi:weather-cloudy' : (state(config.wetter) == 'exceptional' ? 'mdi:alert-circle-outline' : (state(config.wetter) == 'fog' ? 'mdi:weather-fog' : (state(config.wetter) == 'hail' ? 'mdi:weather-hail' : (state(config.wetter) == 'lightning' ? 'mdi:weather-lightning' : (state(config.wetter) == 'lightning-rainy' ? 'mdi:weather-lightning-rainy' : (state(config.wetter) == 'partlycloudy' ? 'mdi:weather-partly-cloudy' : (state(config.wetter) == 'pouring' ? 'mdi:weather-pouring' : (state(config.wetter) == 'rainy' ? 'mdi:weather-rainy' : (state(config.wetter) == 'snowy' ? 'mdi:weather-snowy' : (state(config.wetter) == 'snowy-rainy' ? 'mdi:weather-snowy-rainy' : (state(config.wetter) == 'sunny' ? 'mdi:weather-sunny' : (state(config.wetter) == 'windy' ? 'mdi:weather-windy' : (state(config.wetter) == 'windy-variant' ? 'mdi:weather-windy-variant' : ('mdi:thermometer')))))))))))))))",
+      "size": 26,
+      "color": "skin.muted"
+     },
+     {
+      "type": "text",
+      "text": "=round(attr(config.wetter, 'temperature')) + '°'",
+      "size": 24,
+      "weight": "medium"
+     },
+     {
+      "type": "text",
+      "text": "Draußen",
+      "size": 14,
+      "color": "skin.muted"
+     }
+    ]
+   }
+  },
+  {
+   "type": "box",
+   "height": 56,
+   "radius": 28,
+   "padding": 5,
+   "animate": 250,
+   "fill": "=entity.attributes.hvac_action == 'heating' ? alpha(skin.primary, 0.16) : skin.card",
+   "child": {
+    "type": "row",
+    "gap": 8,
+    "align": "center",
+    "children": [
+     {
+      "type": "box",
+      "width": 46,
+      "height": 46,
+      "radius": 23,
+      "fill": "skin.box",
+      "align": "center",
+      "tap": {
+       "action": "perform-action",
+       "perform_action": "climate.set_temperature",
+       "target": {
+        "entity_id": "=entity.id"
+       },
+       "data": {
+        "temperature": "=clamp(round(entity.attributes.temperature - (config.schritt_zehntel ?? 5) / 10, 1), entity.attributes.min_temp ?? 5, entity.attributes.max_temp ?? 30)"
+       }
+      },
+      "child": {
+       "type": "icon",
+       "icon": "mdi:minus",
+       "size": 23,
+       "color": "skin.text"
+      }
+     },
+     {
+      "type": "row",
+      "gap": 9,
+      "align": "center",
+      "tap": {
+       "action": "more-info"
+      },
+      "children": [
+       {
+        "type": "box",
+        "width": 34,
+        "height": 34,
+        "radius": 17,
+        "align": "center",
+        "animate": 250,
+        "fill": "=entity.attributes.hvac_action == 'heating' ? skin.primary : skin.box",
+        "child": {
+         "type": "icon",
+         "size": 20,
+         "icon": "=entity.attributes.hvac_action == 'heating' ? 'mdi:fire' : (entity.state == 'off' ? 'mdi:radiator-off' : 'mdi:home-thermometer-outline')",
+         "color": "=entity.attributes.hvac_action == 'heating' ? '#1a1612' : skin.muted"
+        }
+       },
+       {
+        "type": "column",
+        "align": "start",
+        "children": [
+         {
+          "type": "text",
+          "text": "=(entity.attributes.current_temperature == null ? '–' : str(floor(round(entity.attributes.current_temperature, 1))) + ',' + str(round(round(entity.attributes.current_temperature, 1) * 10) % 10)) + '°'",
+          "size": 24,
+          "weight": "medium",
+          "line_height": 1.05
+         },
+         {
+          "type": "text",
+          "size": 12,
+          "max_lines": 1,
+          "color": "=entity.attributes.hvac_action == 'heating' ? skin.primary : skin.muted",
+          "text": "=entity.state == 'off' ? 'Heizung aus' : ((entity.attributes.hvac_action == 'heating' ? 'heizt · ' : 'Ziel ') + (entity.attributes.temperature == null ? '–' : (round(round(entity.attributes.temperature, 1) * 10) % 10 == 0 ? str(round(round(entity.attributes.temperature, 1))) : str(floor(round(entity.attributes.temperature, 1))) + ',' + str(round(round(entity.attributes.temperature, 1) * 10) % 10))) + '°')"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "box",
+      "width": 46,
+      "height": 46,
+      "radius": 23,
+      "fill": "skin.box",
+      "align": "center",
+      "tap": {
+       "action": "perform-action",
+       "perform_action": "climate.set_temperature",
+       "target": {
+        "entity_id": "=entity.id"
+       },
+       "data": {
+        "temperature": "=clamp(round(entity.attributes.temperature + (config.schritt_zehntel ?? 5) / 10, 1), entity.attributes.min_temp ?? 5, entity.attributes.max_temp ?? 30)"
+       }
+      },
+      "child": {
+       "type": "icon",
+       "icon": "mdi:plus",
+       "size": 23,
+       "color": "skin.text"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

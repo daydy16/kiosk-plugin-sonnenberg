@@ -1,0 +1,55 @@
+{
+  "font": "Poppins",
+  "radius": 26,
+  "colors": {
+    "primary": "#f3b562",
+    "fill": "#f3b562",
+    "border": "#00000000"
+  },
+  "controls": {"roundness": 0.5, "rimWidth": 0},
+  "material": {
+    "fill": "rgba(255, 255, 255, 0.065)",
+    "border": {"width": 0, "color": "#00000000"},
+    "on": {"fill": "rgba(243, 181, 98, 0.16)"},
+    "pressed": {"opacity": 0.85},
+    "unavailable": {"opacity": 0.45}
+  },
+  "background": {
+    "gradient": {"type": "radial", "center": [-0.7, -1.0], "radius": 1.5, "colors": ["#272b33", "#16181c", "#0f1013"], "stops": [0, 0.55, 1]}
+  },
+  "dark": {
+    "colors": {
+      "background": "#0f1013",
+      "card": "rgba(255, 255, 255, 0.065)",
+      "box": "rgba(255, 255, 255, 0.09)",
+      "text": "#f3f0ea",
+      "muted": "rgba(243, 240, 234, 0.55)",
+      "inactive": "rgba(243, 240, 234, 0.55)",
+      "dialog": "#1c1e22"
+    }
+  },
+  "light": {
+    "textOnDark": false,
+    "material": {
+      "fill": "#ffffff",
+      "border": {"width": 0, "color": "#00000000"},
+      "on": {"fill": "#fcefdc"},
+      "pressed": {"opacity": 0.85},
+      "unavailable": {"opacity": 0.45}
+    },
+    "background": {
+      "gradient": {"type": "radial", "center": [-0.7, -1.0], "radius": 1.5, "colors": ["#fbfaf7", "#f4f2ee", "#ece9e3"], "stops": [0, 0.55, 1]}
+    },
+    "colors": {
+      "primary": "#e58a3a",
+      "fill": "#e58a3a",
+      "background": "#f4f2ee",
+      "card": "#ffffff",
+      "box": "#eeebe5",
+      "text": "#2b2925",
+      "muted": "#8b867d",
+      "inactive": "#8b867d",
+      "dialog": "#ffffff"
+    }
+  }
+}

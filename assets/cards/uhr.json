@@ -1,0 +1,12 @@
+{
+  "type": "column",
+  "shell": false,
+  "fill": true,
+  "align": "start",
+  "justify": "center",
+  "tap": {"action": "none"},
+  "children": [
+    {"type": "text", "text": "=str(now.hour) + ':' + pad(now.minute, 2)", "size": "=config.groesse ?? 150", "weight": "light", "line_height": 1.0, "spacing": -4, "max_lines": 1},
+    {"type": "text", "text": "=date(now.iso, 'EEEE, d. MMMM')", "size": "=config.datum_groesse ?? 23", "color": "skin.muted", "max_lines": 1}
+  ]
+}

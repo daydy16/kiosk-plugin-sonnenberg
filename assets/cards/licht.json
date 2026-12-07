@@ -1,0 +1,70 @@
+{
+ "type": "column",
+ "fill": true,
+ "align": "center",
+ "justify": "center",
+ "gap": 4,
+ "tap": {
+  "action": "toggle"
+ },
+ "hold": {
+  "action": "more-info"
+ },
+ "children": [
+  {
+   "type": "stack",
+   "width": 92,
+   "height": 92,
+   "children": [
+    {
+     "type": "box",
+     "align": "center",
+     "width": 92,
+     "height": 92,
+     "radius": 46,
+     "visible": "=entity.active",
+     "fill": {
+      "gradient": {
+       "type": "radial",
+       "center": "center",
+       "radius": 0.5,
+       "colors": [
+        "rgba(243, 181, 98, 0.55)",
+        "rgba(243, 181, 98, 0.55)",
+        "rgba(243, 181, 98, 0)"
+       ],
+       "stops": [
+        0,
+        0.62,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "type": "box",
+     "align": "center",
+     "width": 64,
+     "height": 64,
+     "radius": 32,
+     "animate": 250,
+     "fill": "=entity.active ? skin.primary : skin.box",
+     "child": {
+      "type": "icon",
+      "icon": "=card.icon",
+      "size": 33,
+      "color": "=entity.active ? '#1a1612' : skin.muted"
+     }
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "=config.label ?? card.name",
+   "size": 16,
+   "weight": "medium",
+   "max_lines": 1,
+   "align": "center"
+  }
+ ]
+}

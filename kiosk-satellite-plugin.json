@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "sonnenberg-kiosk",
+  "name": "Sonnenberg Kiosk",
+  "version": "0.1.2",
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.12.3",
+  "description": "Skin und Karten im Stil der Sonnenberg-Kiosk-Entwuerfe: grosse Uhr, Temperatur-Pillen, Vorhersage, Licht-Kacheln, Musik. Kein Code.",
+  "author": "David Fankhaenel",
+  "license": "Apache-2.0",
+  "capabilities": [
+    "dashboard.skin",
+    "dashboard.card"
+  ],
+  "settings": [],
+  "dashboard": {
+    "skins": [
+      {
+        "key": "sonnenberg",
+        "name": "Sonnenberg",
+        "skin": "skins/sonnenberg.json",
+        "fonts": [
+          "fonts/Poppins.ttf"
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "key": "uhr",
+        "name": "Grosse Uhr",
+        "description": "Uhrzeit und Datum ohne Kasten, wie auf den Kiosk-Entwuerfen.",
+        "icon": "mdi:clock-outline",
+        "group": "layout",
+        "template": "cards/uhr.json",
+        "size": {
+          "columns": 12,
+          "rows": 3
+        },
+        "settings": [
+          {
+            "key": "groesse",
+            "type": "number",
+            "name": "Schriftgroesse Uhr",
+            "min": 40,
+            "max": 260,
+            "step": 2,
+            "default": 150
+          },
+          {
+            "key": "datum_groesse",
+            "type": "number",
+            "name": "Schriftgroesse Datum",
+            "min": 10,
+            "max": 48,
+            "step": 1,
+            "default": 23
+          }
+        ]
+      },
+      {
+        "key": "temperaturen",
+        "name": "Temperaturen",
+        "description": "Pille Draussen und Heizungs-Kapsel mit Minus/Plus.",
+        "icon": "mdi:thermometer",
+        "group": "controls",
+        "template": "cards/temperaturen.json",
+        "size": {
+          "columns": 12,
+          "rows": 1
+        },
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "Heizung",
+            "domains": [
+              "climate"
+            ]
+          },
+          {
+            "key": "wetter",
+            "type": "entity",
+            "name": "Wetter",
+            "domains": [
+              "weather"
+            ]
+          },
+          {
+            "key": "schritt_zehntel",
+            "type": "number",
+            "name": "Schritt in Zehntel-Grad",
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "default": 5
+          }
+        ]
+      },
+      {
+        "key": "vorhersage",
+        "name": "Vorhersage 5 Tage",
+        "description": "Fuenf Tage nebeneinander: Tag, Symbol, Hoch, Tief.",
+        "icon": "mdi:weather-partly-cloudy",
+        "group": "information",
+        "template": "cards/vorhersage.json",
+        "size": {
+          "columns": 12,
+          "rows": 3
+        },
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "Wetter",
+            "domains": [
+              "weather"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "licht",
+        "name": "Licht-Kachel",
+        "description": "Runder Knopf, der beim Einschalten bernsteinfarben leuchtet.",
+        "icon": "mdi:lightbulb-outline",
+        "group": "controls",
+        "template": "cards/licht.json",
+        "size": {
+          "columns": 4,
+          "rows": 3
+        },
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "Licht",
+            "domains": [
+              "light",
+              "switch",
+              "fan",
+              "input_boolean"
+            ]
+          },
+          {
+            "key": "label",
+            "type": "text",
+            "name": "Name",
+            "placeholder": "Vom Geraet"
+          }
+        ]
+      },
+      {
+        "key": "musik",
+        "name": "Musik",
+        "description": "Cover, Titel, Interpret und Vor/Play/Weiter.",
+        "icon": "mdi:music",
+        "group": "controls",
+        "template": "cards/musik.json",
+        "size": {
+          "columns": 12,
+          "rows": 4
+        },
+        "settings": [
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "Player",
+            "domains": [
+              "media_player"
+            ]
+          },
+          {
+            "key": "raum",
+            "type": "text",
+            "name": "Raum (wenn nichts laeuft)",
+            "placeholder": "Kueche"
+          }
+        ]
+      },
+      {
+        "key": "abstand",
+        "name": "Abstand",
+        "description": "Unsichtbarer Platzhalter, um Spalten auszurichten.",
+        "icon": "mdi:arrow-expand-vertical",
+        "group": "layout",
+        "template": "cards/abstand.json",
+        "size": {
+          "columns": 12,
+          "rows": 1
+        },
+        "settings": []
+      }
+    ]
+  }
+}

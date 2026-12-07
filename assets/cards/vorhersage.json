@@ -1,0 +1,180 @@
+{
+ "type": "box",
+ "padding": [
+  10,
+  10,
+  10,
+  10
+ ],
+ "tap": {
+  "action": "more-info"
+ },
+ "child": {
+  "type": "row",
+  "fill": true,
+  "align": "center",
+  "children": [
+   {
+    "type": "column",
+    "flex": 1,
+    "align": "center",
+    "gap": 5,
+    "visible": "=forecast[0] != null",
+    "children": [
+     {
+      "type": "text",
+      "text": "=['So','Mo','Di','Mi','Do','Fr','Sa','So'][(now.weekday + 0) % 7]",
+      "size": 13,
+      "color": "skin.muted"
+     },
+     {
+      "type": "icon",
+      "icon": "=forecast[0].condition == 'clear-night' ? 'mdi:weather-night' : (forecast[0].condition == 'cloudy' ? 'mdi:weather-cloudy' : (forecast[0].condition == 'exceptional' ? 'mdi:alert-circle-outline' : (forecast[0].condition == 'fog' ? 'mdi:weather-fog' : (forecast[0].condition == 'hail' ? 'mdi:weather-hail' : (forecast[0].condition == 'lightning' ? 'mdi:weather-lightning' : (forecast[0].condition == 'lightning-rainy' ? 'mdi:weather-lightning-rainy' : (forecast[0].condition == 'partlycloudy' ? 'mdi:weather-partly-cloudy' : (forecast[0].condition == 'pouring' ? 'mdi:weather-pouring' : (forecast[0].condition == 'rainy' ? 'mdi:weather-rainy' : (forecast[0].condition == 'snowy' ? 'mdi:weather-snowy' : (forecast[0].condition == 'snowy-rainy' ? 'mdi:weather-snowy-rainy' : (forecast[0].condition == 'sunny' ? 'mdi:weather-sunny' : (forecast[0].condition == 'windy' ? 'mdi:weather-windy' : (forecast[0].condition == 'windy-variant' ? 'mdi:weather-windy-variant' : ('mdi:thermometer')))))))))))))))",
+      "size": 30,
+      "color": "=forecast[0].condition == 'sunny' ? '#f7c948' : (forecast[0].condition == 'clear-night' ? '#c9d4ff' : (forecast[0].condition == 'partlycloudy' ? '#e8e8e8' : (forecast[0].condition == 'cloudy' ? '#cfd3d8' : (forecast[0].condition == 'rainy' ? '#6fb1ff' : (forecast[0].condition == 'pouring' ? '#4f95f0' : (forecast[0].condition == 'snowy' ? '#ffffff' : (forecast[0].condition == 'snowy-rainy' ? '#bfe0ff' : (forecast[0].condition == 'lightning' ? '#f7c948' : (forecast[0].condition == 'lightning-rainy' ? '#f7c948' : (forecast[0].condition == 'fog' ? '#bfc4ca' : (forecast[0].condition == 'hail' ? '#d9e6f2' : (forecast[0].condition == 'windy' ? '#cfd3d8' : (forecast[0].condition == 'windy-variant' ? '#cfd3d8' : (skin.muted))))))))))))))"
+     },
+     {
+      "type": "text",
+      "text": "=round(forecast[0].temperature) + '°'",
+      "size": 17
+     },
+     {
+      "type": "text",
+      "text": "=round(forecast[0].templow) + '°'",
+      "size": 17,
+      "color": "skin.muted"
+     }
+    ]
+   },
+   {
+    "type": "column",
+    "flex": 1,
+    "align": "center",
+    "gap": 5,
+    "visible": "=forecast[1] != null",
+    "children": [
+     {
+      "type": "text",
+      "text": "=['So','Mo','Di','Mi','Do','Fr','Sa','So'][(now.weekday + 1) % 7]",
+      "size": 13,
+      "color": "skin.muted"
+     },
+     {
+      "type": "icon",
+      "icon": "=forecast[1].condition == 'clear-night' ? 'mdi:weather-night' : (forecast[1].condition == 'cloudy' ? 'mdi:weather-cloudy' : (forecast[1].condition == 'exceptional' ? 'mdi:alert-circle-outline' : (forecast[1].condition == 'fog' ? 'mdi:weather-fog' : (forecast[1].condition == 'hail' ? 'mdi:weather-hail' : (forecast[1].condition == 'lightning' ? 'mdi:weather-lightning' : (forecast[1].condition == 'lightning-rainy' ? 'mdi:weather-lightning-rainy' : (forecast[1].condition == 'partlycloudy' ? 'mdi:weather-partly-cloudy' : (forecast[1].condition == 'pouring' ? 'mdi:weather-pouring' : (forecast[1].condition == 'rainy' ? 'mdi:weather-rainy' : (forecast[1].condition == 'snowy' ? 'mdi:weather-snowy' : (forecast[1].condition == 'snowy-rainy' ? 'mdi:weather-snowy-rainy' : (forecast[1].condition == 'sunny' ? 'mdi:weather-sunny' : (forecast[1].condition == 'windy' ? 'mdi:weather-windy' : (forecast[1].condition == 'windy-variant' ? 'mdi:weather-windy-variant' : ('mdi:thermometer')))))))))))))))",
+      "size": 30,
+      "color": "=forecast[1].condition == 'sunny' ? '#f7c948' : (forecast[1].condition == 'clear-night' ? '#c9d4ff' : (forecast[1].condition == 'partlycloudy' ? '#e8e8e8' : (forecast[1].condition == 'cloudy' ? '#cfd3d8' : (forecast[1].condition == 'rainy' ? '#6fb1ff' : (forecast[1].condition == 'pouring' ? '#4f95f0' : (forecast[1].condition == 'snowy' ? '#ffffff' : (forecast[1].condition == 'snowy-rainy' ? '#bfe0ff' : (forecast[1].condition == 'lightning' ? '#f7c948' : (forecast[1].condition == 'lightning-rainy' ? '#f7c948' : (forecast[1].condition == 'fog' ? '#bfc4ca' : (forecast[1].condition == 'hail' ? '#d9e6f2' : (forecast[1].condition == 'windy' ? '#cfd3d8' : (forecast[1].condition == 'windy-variant' ? '#cfd3d8' : (skin.muted))))))))))))))"
+     },
+     {
+      "type": "text",
+      "text": "=round(forecast[1].temperature) + '°'",
+      "size": 17
+     },
+     {
+      "type": "text",
+      "text": "=round(forecast[1].templow) + '°'",
+      "size": 17,
+      "color": "skin.muted"
+     }
+    ]
+   },
+   {
+    "type": "column",
+    "flex": 1,
+    "align": "center",
+    "gap": 5,
+    "visible": "=forecast[2] != null",
+    "children": [
+     {
+      "type": "text",
+      "text": "=['So','Mo','Di','Mi','Do','Fr','Sa','So'][(now.weekday + 2) % 7]",
+      "size": 13,
+      "color": "skin.muted"
+     },
+     {
+      "type": "icon",
+      "icon": "=forecast[2].condition == 'clear-night' ? 'mdi:weather-night' : (forecast[2].condition == 'cloudy' ? 'mdi:weather-cloudy' : (forecast[2].condition == 'exceptional' ? 'mdi:alert-circle-outline' : (forecast[2].condition == 'fog' ? 'mdi:weather-fog' : (forecast[2].condition == 'hail' ? 'mdi:weather-hail' : (forecast[2].condition == 'lightning' ? 'mdi:weather-lightning' : (forecast[2].condition == 'lightning-rainy' ? 'mdi:weather-lightning-rainy' : (forecast[2].condition == 'partlycloudy' ? 'mdi:weather-partly-cloudy' : (forecast[2].condition == 'pouring' ? 'mdi:weather-pouring' : (forecast[2].condition == 'rainy' ? 'mdi:weather-rainy' : (forecast[2].condition == 'snowy' ? 'mdi:weather-snowy' : (forecast[2].condition == 'snowy-rainy' ? 'mdi:weather-snowy-rainy' : (forecast[2].condition == 'sunny' ? 'mdi:weather-sunny' : (forecast[2].condition == 'windy' ? 'mdi:weather-windy' : (forecast[2].condition == 'windy-variant' ? 'mdi:weather-windy-variant' : ('mdi:thermometer')))))))))))))))",
+      "size": 30,
+      "color": "=forecast[2].condition == 'sunny' ? '#f7c948' : (forecast[2].condition == 'clear-night' ? '#c9d4ff' : (forecast[2].condition == 'partlycloudy' ? '#e8e8e8' : (forecast[2].condition == 'cloudy' ? '#cfd3d8' : (forecast[2].condition == 'rainy' ? '#6fb1ff' : (forecast[2].condition == 'pouring' ? '#4f95f0' : (forecast[2].condition == 'snowy' ? '#ffffff' : (forecast[2].condition == 'snowy-rainy' ? '#bfe0ff' : (forecast[2].condition == 'lightning' ? '#f7c948' : (forecast[2].condition == 'lightning-rainy' ? '#f7c948' : (forecast[2].condition == 'fog' ? '#bfc4ca' : (forecast[2].condition == 'hail' ? '#d9e6f2' : (forecast[2].condition == 'windy' ? '#cfd3d8' : (forecast[2].condition == 'windy-variant' ? '#cfd3d8' : (skin.muted))))))))))))))"
+     },
+     {
+      "type": "text",
+      "text": "=round(forecast[2].temperature) + '°'",
+      "size": 17
+     },
+     {
+      "type": "text",
+      "text": "=round(forecast[2].templow) + '°'",
+      "size": 17,
+      "color": "skin.muted"
+     }
+    ]
+   },
+   {
+    "type": "column",
+    "flex": 1,
+    "align": "center",
+    "gap": 5,
+    "visible": "=forecast[3] != null",
+    "children": [
+     {
+      "type": "text",
+      "text": "=['So','Mo','Di','Mi','Do','Fr','Sa','So'][(now.weekday + 3) % 7]",
+      "size": 13,
+      "color": "skin.muted"
+     },
+     {
+      "type": "icon",
+      "icon": "=forecast[3].condition == 'clear-night' ? 'mdi:weather-night' : (forecast[3].condition == 'cloudy' ? 'mdi:weather-cloudy' : (forecast[3].condition == 'exceptional' ? 'mdi:alert-circle-outline' : (forecast[3].condition == 'fog' ? 'mdi:weather-fog' : (forecast[3].condition == 'hail' ? 'mdi:weather-hail' : (forecast[3].condition == 'lightning' ? 'mdi:weather-lightning' : (forecast[3].condition == 'lightning-rainy' ? 'mdi:weather-lightning-rainy' : (forecast[3].condition == 'partlycloudy' ? 'mdi:weather-partly-cloudy' : (forecast[3].condition == 'pouring' ? 'mdi:weather-pouring' : (forecast[3].condition == 'rainy' ? 'mdi:weather-rainy' : (forecast[3].condition == 'snowy' ? 'mdi:weather-snowy' : (forecast[3].condition == 'snowy-rainy' ? 'mdi:weather-snowy-rainy' : (forecast[3].condition == 'sunny' ? 'mdi:weather-sunny' : (forecast[3].condition == 'windy' ? 'mdi:weather-windy' : (forecast[3].condition == 'windy-variant' ? 'mdi:weather-windy-variant' : ('mdi:thermometer')))))))))))))))",
+      "size": 30,
+      "color": "=forecast[3].condition == 'sunny' ? '#f7c948' : (forecast[3].condition == 'clear-night' ? '#c9d4ff' : (forecast[3].condition == 'partlycloudy' ? '#e8e8e8' : (forecast[3].condition == 'cloudy' ? '#cfd3d8' : (forecast[3].condition == 'rainy' ? '#6fb1ff' : (forecast[3].condition == 'pouring' ? '#4f95f0' : (forecast[3].condition == 'snowy' ? '#ffffff' : (forecast[3].condition == 'snowy-rainy' ? '#bfe0ff' : (forecast[3].condition == 'lightning' ? '#f7c948' : (forecast[3].condition == 'lightning-rainy' ? '#f7c948' : (forecast[3].condition == 'fog' ? '#bfc4ca' : (forecast[3].condition == 'hail' ? '#d9e6f2' : (forecast[3].condition == 'windy' ? '#cfd3d8' : (forecast[3].condition == 'windy-variant' ? '#cfd3d8' : (skin.muted))))))))))))))"
+     },
+     {
+      "type": "text",
+      "text": "=round(forecast[3].temperature) + '°'",
+      "size": 17
+     },
+     {
+      "type": "text",
+      "text": "=round(forecast[3].templow) + '°'",
+      "size": 17,
+      "color": "skin.muted"
+     }
+    ]
+   },
+   {
+    "type": "column",
+    "flex": 1,
+    "align": "center",
+    "gap": 5,
+    "visible": "=forecast[4] != null",
+    "children": [
+     {
+      "type": "text",
+      "text": "=['So','Mo','Di','Mi','Do','Fr','Sa','So'][(now.weekday + 4) % 7]",
+      "size": 13,
+      "color": "skin.muted"
+     },
+     {
+      "type": "icon",
+      "icon": "=forecast[4].condition == 'clear-night' ? 'mdi:weather-night' : (forecast[4].condition == 'cloudy' ? 'mdi:weather-cloudy' : (forecast[4].condition == 'exceptional' ? 'mdi:alert-circle-outline' : (forecast[4].condition == 'fog' ? 'mdi:weather-fog' : (forecast[4].condition == 'hail' ? 'mdi:weather-hail' : (forecast[4].condition == 'lightning' ? 'mdi:weather-lightning' : (forecast[4].condition == 'lightning-rainy' ? 'mdi:weather-lightning-rainy' : (forecast[4].condition == 'partlycloudy' ? 'mdi:weather-partly-cloudy' : (forecast[4].condition == 'pouring' ? 'mdi:weather-pouring' : (forecast[4].condition == 'rainy' ? 'mdi:weather-rainy' : (forecast[4].condition == 'snowy' ? 'mdi:weather-snowy' : (forecast[4].condition == 'snowy-rainy' ? 'mdi:weather-snowy-rainy' : (forecast[4].condition == 'sunny' ? 'mdi:weather-sunny' : (forecast[4].condition == 'windy' ? 'mdi:weather-windy' : (forecast[4].condition == 'windy-variant' ? 'mdi:weather-windy-variant' : ('mdi:thermometer')))))))))))))))",
+      "size": 30,
+      "color": "=forecast[4].condition == 'sunny' ? '#f7c948' : (forecast[4].condition == 'clear-night' ? '#c9d4ff' : (forecast[4].condition == 'partlycloudy' ? '#e8e8e8' : (forecast[4].condition == 'cloudy' ? '#cfd3d8' : (forecast[4].condition == 'rainy' ? '#6fb1ff' : (forecast[4].condition == 'pouring' ? '#4f95f0' : (forecast[4].condition == 'snowy' ? '#ffffff' : (forecast[4].condition == 'snowy-rainy' ? '#bfe0ff' : (forecast[4].condition == 'lightning' ? '#f7c948' : (forecast[4].condition == 'lightning-rainy' ? '#f7c948' : (forecast[4].condition == 'fog' ? '#bfc4ca' : (forecast[4].condition == 'hail' ? '#d9e6f2' : (forecast[4].condition == 'windy' ? '#cfd3d8' : (forecast[4].condition == 'windy-variant' ? '#cfd3d8' : (skin.muted))))))))))))))"
+     },
+     {
+      "type": "text",
+      "text": "=round(forecast[4].temperature) + '°'",
+      "size": 17
+     },
+     {
+      "type": "text",
+      "text": "=round(forecast[4].templow) + '°'",
+      "size": 17,
+      "color": "skin.muted"
+     }
+    ]
+   }
+  ]
+ },
+ "align": "center"
+}
