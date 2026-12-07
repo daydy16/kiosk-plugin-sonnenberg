@@ -11,7 +11,8 @@ Skin + Karten für die **nativen Dashboards** von Kiosk Satellite (ab 2026.12.3)
 | NSPanel Pro 2 Arbeitszimmer (480×480) | <geraet> | `arbeitszimmer.dashboard.json` | `ks://dashboard/arbeitszimmer` | `http://<home-assistant>:8123/kiosk-entwuerfe/panel` |
 
 Skin-Pref überall `plugin:sonnenberg-kiosk/sonnenberg`, Hintergrund `theme`, UI/Text 100 %.
-Fleet: Native Dashboards teilt der Leader nur für die Ids in `fleet.json` (`kueche`); Plugins und Design-Prefs teilt die Fleet nicht → pro Gerät installieren.
+Fleet: Seit den App-Neustarts am 07.12. ~20:35 liegen alle drei Dashboard-Dateien auf allen drei Geräten (der Leader Echo verteilt sie). Eine Dashboard-Änderung also immer auch auf den Echo schreiben, sonst überschreibt die Fleet sie womöglich wieder. Plugins und Design-Prefs teilt die Fleet nicht → pro Gerät installieren.
+Kamera: Die Klingel öffnet native Kiosk-„Camera views“ (`camera.config`, `select.*_camera_view`, Script `kiosk_kamera`), nicht die Dashboards hier.
 
 ## Skin und Karten
 
