@@ -1,5 +1,6 @@
 import re, subprocess, sys, time
-K = '<geraet>:5555'
+import os
+K = os.environ.get('KIOSK', '<geraet>:5555')
 def dump():
     return subprocess.run(['adb', '-s', K, 'shell', 'sh', '/data/local/tmp/ui.sh'], capture_output=True, text=True).stdout
 def find(text, s=None):

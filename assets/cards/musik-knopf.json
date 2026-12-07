@@ -1,0 +1,74 @@
+{
+ "type": "column",
+ "fill": true,
+ "align": "center",
+ "justify": "center",
+ "gap": 4,
+ "tap": {
+  "action": "perform-action",
+  "perform_action": "media_player.media_play_pause",
+  "target": {
+   "entity_id": "=entity.id"
+  }
+ },
+ "hold": {
+  "action": "more-info"
+ },
+ "children": [
+  {
+   "type": "stack",
+   "width": "=(config.knopf ?? 64) * 1.44",
+   "height": "=(config.knopf ?? 64) * 1.44",
+   "children": [
+    {
+     "type": "box",
+     "align": "center",
+     "width": "=(config.knopf ?? 64) * 1.44",
+     "height": "=(config.knopf ?? 64) * 1.44",
+     "radius": "=(config.knopf ?? 64) * 0.72",
+     "visible": "=entity.state == 'playing'",
+     "fill": {
+      "gradient": {
+       "type": "radial",
+       "center": "center",
+       "radius": 0.5,
+       "colors": [
+        "rgba(243, 181, 98, 0.55)",
+        "rgba(243, 181, 98, 0.55)",
+        "rgba(243, 181, 98, 0)"
+       ],
+       "stops": [
+        0,
+        0.62,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "type": "box",
+     "align": "center",
+     "width": "=config.knopf ?? 64",
+     "height": "=config.knopf ?? 64",
+     "radius": "=(config.knopf ?? 64) / 2",
+     "animate": 250,
+     "fill": "=entity.state == 'playing' ? skin.primary : skin.box",
+     "child": {
+      "type": "icon",
+      "icon": "=entity.state == 'playing' ? 'mdi:pause' : 'mdi:play'",
+      "size": "=(config.knopf ?? 64) * 0.52",
+      "color": "=entity.state == 'playing' ? '#1a1612' : skin.muted"
+     }
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "=(entity.state == 'playing' && entity.attributes.media_title) ? entity.attributes.media_title : (config.label ?? 'Musik')",
+   "size": "=config.schrift ?? 16",
+   "weight": "medium",
+   "max_lines": 1,
+   "align": "center"
+  }
+ ]
+}
