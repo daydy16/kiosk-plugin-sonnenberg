@@ -67,7 +67,7 @@
    "type": "text",
    "text": "=(entity.state == 'playing' && entity.attributes.media_title) ? entity.attributes.media_title : (config.label ?? 'Musik')",
    "size": "=config.schrift ?? 16",
-   "weight": "medium",
+   "weight": "semibold",
    "max_lines": 1,
    "align": "center"
   }

@@ -36,7 +36,7 @@
       "type": "text",
       "text": "=round(attr(config.wetter, 'temperature')) + '°'",
       "size": 24,
-      "weight": "medium"
+      "weight": "semibold"
      },
      {
       "type": "text",
@@ -75,7 +75,7 @@
       "type": "text",
       "text": "=num(state(config.innen)) == null ? '–' : str(round(num(state(config.innen)))) + '°'",
       "size": 24,
-      "weight": "medium"
+      "weight": "semibold"
      },
      {
       "type": "text",
@@ -155,7 +155,7 @@
           "type": "text",
           "text": "=(entity.attributes.current_temperature == null ? '–' : str(floor(round(entity.attributes.current_temperature, 1))) + ',' + str(round(round(entity.attributes.current_temperature, 1) * 10) % 10)) + '°'",
           "size": 24,
-          "weight": "medium",
+          "weight": "semibold",
           "line_height": 1.05
          },
          {

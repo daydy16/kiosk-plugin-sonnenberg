@@ -3,7 +3,7 @@
  "apiVersion": 1,
  "id": "sonnenberg-kiosk",
  "name": "Sonnenberg Kiosk",
- "version": "0.1.8",
+ "version": "0.1.12",
  "minAndroidSdk": 24,
  "minAppVersion": "2026.12.3",
  "description": "Skin und Karten im Stil der Sonnenberg-Kiosk-Entwuerfe: grosse Uhr, Temperatur-Pillen, Vorhersage, Licht-Kacheln, Musik. Kein Code.",
@@ -21,7 +21,10 @@
     "name": "Sonnenberg",
     "skin": "skins/sonnenberg.json",
     "fonts": [
-     "fonts/Poppins.ttf"
+     "fonts/Poppins.ttf",
+     "fonts/w300/Poppins.ttf",
+     "fonts/w500/Poppins.ttf",
+     "fonts/w600/Poppins.ttf"
     ]
    }
   ],
@@ -390,6 +393,15 @@
       "max": 260,
       "step": 2,
       "default": 172
+     },
+     {
+      "key": "titel_groesse",
+      "type": "number",
+      "name": "Schriftgroesse Titel",
+      "min": 12,
+      "max": 36,
+      "step": 1,
+      "default": 21
      }
     ]
    },

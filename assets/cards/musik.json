@@ -1,6 +1,6 @@
 {
  "type": "box",
- "padding": 14,
+ "padding": 16,
  "tap": {
   "action": "none"
  },
@@ -10,7 +10,7 @@
  "child": {
   "type": "row",
   "fill": true,
-  "gap": 18,
+  "gap": 20,
   "align": "center",
   "children": [
    {
@@ -44,103 +44,108 @@
     ]
    },
    {
-    "type": "column",
+    "type": "box",
     "flex": 1,
-    "align": "start",
-    "justify": "between",
-    "fill": true,
-    "children": [
-     {
-      "type": "column",
-      "align": "start",
-      "gap": 2,
-      "children": [
-       {
-        "type": "text",
-        "text": "=(entity.state == 'playing' || entity.state == 'paused') ? (entity.attributes.media_title ?? 'Musik') : 'Gerade keine Musik'",
-        "size": 19,
-        "weight": "semibold",
-        "max_lines": 1
-       },
-       {
-        "type": "text",
-        "text": "=(entity.state == 'playing' || entity.state == 'paused') ? (entity.attributes.media_artist ?? '') : (config.raum ?? '')",
-        "size": 15,
-        "color": "skin.muted",
-        "max_lines": 1
-       }
-      ]
-     },
-     {
-      "type": "row",
-      "gap": 8,
-      "children": [
-       {
-        "type": "box",
-        "width": 58,
-        "height": 58,
-        "radius": 29,
-        "align": "center",
-        "fill": "skin.box",
-        "tap": {
-         "action": "perform-action",
-         "perform_action": "media_player.media_previous_track",
-         "target": {
-          "entity_id": "=entity.id"
+    "height": "=config.cover ?? 172",
+    "child": {
+     "type": "column",
+     "align": "start",
+     "justify": "between",
+     "children": [
+      {
+       "type": "column",
+       "align": "start",
+       "gap": 2,
+       "children": [
+        {
+         "type": "text",
+         "text": "=(entity.state == 'playing' || entity.state == 'paused') ? (entity.attributes.media_title ?? 'Musik') : 'Gerade keine Musik'",
+         "size": "=config.titel_groesse ?? 21",
+         "weight": "semibold",
+         "max_lines": 1,
+         "line_height": 1.15
+        },
+        {
+         "type": "text",
+         "text": "=(entity.state == 'playing' || entity.state == 'paused') ? (entity.attributes.media_artist ?? '') : (config.raum ?? '')",
+         "size": 15,
+         "color": "skin.muted",
+         "max_lines": 1
+        }
+       ]
+      },
+      {
+       "type": "row",
+       "gap": 8,
+       "children": [
+        {
+         "type": "box",
+         "width": 58,
+         "height": 58,
+         "radius": 29,
+         "align": "center",
+         "fill": "skin.box",
+         "tap": {
+          "action": "perform-action",
+          "perform_action": "media_player.media_previous_track",
+          "target": {
+           "entity_id": "=entity.id"
+          }
+         },
+         "child": {
+          "type": "icon",
+          "icon": "mdi:skip-previous",
+          "size": 29,
+          "color": "skin.text"
          }
         },
-        "child": {
-         "type": "icon",
-         "icon": "mdi:skip-previous",
-         "size": 29,
-         "color": "skin.text"
-        }
-       },
-       {
-        "type": "box",
-        "width": 58,
-        "height": 58,
-        "radius": 29,
-        "align": "center",
-        "fill": "#6cc3b5",
-        "tap": {
-         "action": "perform-action",
-         "perform_action": "media_player.media_play_pause",
-         "target": {
-          "entity_id": "=entity.id"
+        {
+         "type": "box",
+         "width": 58,
+         "height": 58,
+         "radius": 29,
+         "align": "center",
+         "fill": "#6cc3b5",
+         "tap": {
+          "action": "perform-action",
+          "perform_action": "media_player.media_play_pause",
+          "target": {
+           "entity_id": "=entity.id"
+          }
+         },
+         "child": {
+          "type": "icon",
+          "icon": "=entity.state == 'playing' ? 'mdi:pause' : 'mdi:play'",
+          "size": 29,
+          "color": "#1a1612"
          }
         },
-        "child": {
-         "type": "icon",
-         "icon": "=entity.state == 'playing' ? 'mdi:pause' : 'mdi:play'",
-         "size": 29,
-         "color": "#1a1612"
-        }
-       },
-       {
-        "type": "box",
-        "width": 58,
-        "height": 58,
-        "radius": 29,
-        "align": "center",
-        "fill": "skin.box",
-        "tap": {
-         "action": "perform-action",
-         "perform_action": "media_player.media_next_track",
-         "target": {
-          "entity_id": "=entity.id"
+        {
+         "type": "box",
+         "width": 58,
+         "height": 58,
+         "radius": 29,
+         "align": "center",
+         "fill": "skin.box",
+         "tap": {
+          "action": "perform-action",
+          "perform_action": "media_player.media_next_track",
+          "target": {
+           "entity_id": "=entity.id"
+          }
+         },
+         "child": {
+          "type": "icon",
+          "icon": "mdi:skip-next",
+          "size": 29,
+          "color": "skin.text"
          }
-        },
-        "child": {
-         "type": "icon",
-         "icon": "mdi:skip-next",
-         "size": 29,
-         "color": "skin.text"
         }
-       }
-      ]
-     }
-    ]
+       ]
+      }
+     ],
+     "fill": true
+    }
    }
   ]
  }

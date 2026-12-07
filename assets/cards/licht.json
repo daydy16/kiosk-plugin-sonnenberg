@@ -62,7 +62,7 @@
    "type": "text",
    "text": "=config.label ?? card.name",
    "size": "=config.schrift ?? 16",
-   "weight": "medium",
+   "weight": "semibold",
    "max_lines": 1,
    "align": "center"
   }
