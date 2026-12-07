@@ -42,7 +42,8 @@
       "type": "text",
       "text": "Draußen",
       "size": 14,
-      "color": "skin.muted"
+      "color": "skin.muted",
+      "visible": "=config.draussen_text ?? true"
      }
     ]
    }
@@ -153,6 +154,42 @@
       }
      }
     ]
+   }
+  },
+  {
+   "type": "box",
+   "width": 56,
+   "height": 56,
+   "radius": 28,
+   "align": "center",
+   "animate": 250,
+   "visible": "=config.luefter != null && config.luefter != ''",
+   "fill": "=state(config.luefter) == 'on' ? alpha(skin.primary, 0.16) : skin.card",
+   "tap": {
+    "action": "perform-action",
+    "perform_action": "homeassistant.toggle",
+    "target": {
+     "entity_id": "=config.luefter"
+    }
+   },
+   "hold": {
+    "action": "more-info",
+    "entity": "=config.luefter"
+   },
+   "child": {
+    "type": "box",
+    "width": 44,
+    "height": 44,
+    "radius": 22,
+    "align": "center",
+    "animate": 250,
+    "fill": "=state(config.luefter) == 'on' ? skin.primary : skin.box",
+    "child": {
+     "type": "icon",
+     "icon": "=config.luefter_icon ?? 'mdi:heat-wave'",
+     "size": 24,
+     "color": "=state(config.luefter) == 'on' ? '#1a1612' : skin.muted"
+    }
    }
   }
  ]

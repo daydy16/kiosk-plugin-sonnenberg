@@ -3,7 +3,7 @@
  "apiVersion": 1,
  "id": "sonnenberg-kiosk",
  "name": "Sonnenberg Kiosk",
- "version": "0.1.4",
+ "version": "0.1.6",
  "minAndroidSdk": 24,
  "minAppVersion": "2026.12.3",
  "description": "Skin und Karten im Stil der Sonnenberg-Kiosk-Entwuerfe: grosse Uhr, Temperatur-Pillen, Vorhersage, Licht-Kacheln, Musik. Kein Code.",
@@ -146,6 +146,29 @@
         "label": "Mitte"
        }
       ]
+     },
+     {
+      "key": "luefter",
+      "type": "entity",
+      "name": "Heizluefter (optional)",
+      "domains": [
+       "fan",
+       "switch",
+       "climate",
+       "input_boolean"
+      ]
+     },
+     {
+      "key": "luefter_icon",
+      "type": "icon",
+      "name": "Symbol Heizluefter",
+      "default": "mdi:heat-wave"
+     },
+     {
+      "key": "draussen_text",
+      "type": "switch",
+      "name": "Wort Draussen zeigen",
+      "default": true
      }
     ]
    },
@@ -263,6 +286,12 @@
       "max": 32,
       "step": 1,
       "default": 16
+     },
+     {
+      "key": "halten_ziel",
+      "type": "text",
+      "name": "Lang druecken oeffnet (Pfad)",
+      "placeholder": "ks://dashboard/arbeitszimmer/musik"
      }
     ]
    },
@@ -291,6 +320,32 @@
       "type": "text",
       "name": "Raum (wenn nichts laeuft)",
       "placeholder": "Kueche"
+     }
+    ]
+   },
+   {
+    "key": "zurueck",
+    "name": "Zurueck",
+    "description": "Pfeil zurueck zu einer anderen Ansicht.",
+    "icon": "mdi:arrow-left",
+    "group": "layout",
+    "template": "cards/zurueck.json",
+    "size": {
+     "columns": 12,
+     "rows": 1
+    },
+    "settings": [
+     {
+      "key": "ziel",
+      "type": "text",
+      "name": "Ziel (Pfad)",
+      "placeholder": "ks://dashboard/arbeitszimmer/start"
+     },
+     {
+      "key": "label",
+      "type": "text",
+      "name": "Text",
+      "placeholder": "Zurueck"
      }
     ]
    },

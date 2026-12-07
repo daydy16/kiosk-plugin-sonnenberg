@@ -12,7 +12,8 @@
   }
  },
  "hold": {
-  "action": "more-info"
+  "action": "=config.halten_ziel ? 'navigate' : 'more-info'",
+  "navigation_path": "=config.halten_ziel"
  },
  "children": [
   {

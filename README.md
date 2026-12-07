@@ -10,8 +10,10 @@ Skin + Karten für die **nativen Dashboards** von Kiosk Satellite (ab 2026.12.3)
   - `licht` (Knopf mit Glow per Radialverlauf; Blur ist auf dem T550 aus),
   - `musik` (Cover + Vor/Play/Weiter),
   - `musik-knopf` (runder Play/Pause-Knopf wie `licht`, zeigt den Titel),
+  - `zurueck` (Pfeil zu einer anderen Ansicht, `ziel` = z. B. `ks://dashboard/arbeitszimmer/start`),
   - `abstand` (unsichtbarer Platzhalter, um Spalten auszurichten).
-- Einstellungen: `uhr`/`temperaturen` haben `ausrichtung` (start|center), `uhr` hat `senkrecht` (start|center|end), `licht`/`musik-knopf` haben `knopf` (Durchmesser, Standard 64) und `schrift`.
+- Einstellungen: `uhr`/`temperaturen` haben `ausrichtung` (start|center), `uhr` hat `senkrecht` (start|center|end), `licht`/`musik-knopf` haben `knopf` (Durchmesser, Standard 64) und `schrift`. `temperaturen` hat optional `luefter` (runder Knopf für einen Heizlüfter, toggelt per `homeassistant.toggle`) und `draussen_text`. `musik-knopf` hat `halten_ziel`: Langes Drücken öffnet diese Ansicht statt des More-Info (im Leerlauf zeigt das More-Info nur „Leerlauf“, keine Steuerung).
+- Ansichten wechseln: `ks://dashboard/<dashboard>/<view-path>`; Unteransichten mit `"subview": true`.
 - Karten-Keys: nur Kleinbuchstaben, Ziffern, Bindestrich (kein `_`, sonst „Invalid or duplicate dashboard card key“). Setting-Keys dagegen mit `_`.
 - `kueche.dashboard.json` = Dashboard der Küche (liegt auf Echo **und** Küche, die Fleet teilt native Dashboards; Leader = Echo).
 - `arbeitszimmer.dashboard.json` = Panel (nur auf dem Panel, nicht in der Fleet-Liste). Start-URL `ks://dashboard/arbeitszimmer`; Rollback: `http://<home-assistant>:8123/kiosk-entwuerfe/panel`.
@@ -31,6 +33,10 @@ Ein Update ersetzt das Plugin direkt, ohne App-Neustart.
 - Neue Plugins kommen deaktiviert an → Schalter am Eintrag einschalten.
 
 Skin/Größe: `tools/set-skin-prefs.sh plugin:sonnenberg-kiosk/sonnenberg theme 100 100` auf dem Gerät (root). Erst editieren, dann force-stop, denn die App ist Home-Launcher und startet sofort neu.
+
+## Repo
+
+Privat (Dave, 07.12.): `daydy16/kiosk-plugin-sonnenberg`. Kiosk installiert aus GitHub nur **öffentliche** Repos mit Release aus GitHub Actions, deshalb bleibt die Installation per ZIP, solange das Repo privat ist.
 
 ## Später
 
