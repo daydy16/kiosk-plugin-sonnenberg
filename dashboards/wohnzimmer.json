@@ -37,12 +37,14 @@
       },
       {
        "type": "plugin:sonnenberg-kiosk/temperatures",
+       "entity": "climate.wohnzimmer",
        "grid_options": {
         "columns": 12,
         "rows": 1
        },
        "weather": "weather.ak_stuttgart",
-       "indoor": "sensor.aqara_temperatur_wohnzimmer"
+       "step_tenths": 5,
+       "outdoor_label": false
       },
       {
        "type": "plugin:sonnenberg-kiosk/forecast",
