@@ -24,12 +24,13 @@ Kamera: Die Klingel öffnet native Kiosk-„Camera views“ (`camera.config`, `s
   - `temperaturen` (Draußen-Pille; optional Drinnen-Pille `innen` (Sensor), Heizungs-Kapsel −/+ `entity` (setzt `climate.set_temperature` direkt), Heizlüfter-Knopf `luefter`; `draussen_text`, `ausrichtung`),
   - `vorhersage` (5 Tage, farbige Symbole aus `path`-Blöcken, weil Kiosk mdi-Wettersymbole nur als Umriss zeichnet),
   - `licht` (Knopf mit Glow per Radialverlauf; `knopf`, `schrift`; Blur gibt es auf dem T550 nicht),
-  - `musik-knopf` (runder Play/Pause-Knopf, zeigt den Titel; `halten_ziel`: langes Drücken öffnet diese Ansicht, denn das More-Info zeigt im Leerlauf nur „Leerlauf“),
+  - `musik-knopf` (runder Play/Pause-Knopf, zeigt den Titel; `halten_ziel`: langes Drücken öffnet diese Ansicht oder ein Popup (`#name`), denn das More-Info zeigt im Leerlauf nur „Leerlauf“),
   - `szene` (Pille mit Symbol, `homeassistant.turn_on` auf Szene/Skript; `schrift`, `symbol_groesse`),
   - `musik` (Cover + Vor/Play/Weiter, Titel bündig zur Cover-Oberkante, Knöpfe zur Unterkante; `cover`, `titel_groesse`),
-  - `zurueck` (Pfeil zu einer anderen Ansicht, `ziel`),
+  - `zurueck` (Pfeil zu einer anderen Ansicht, `ziel`; am Panel durch das Popup abgelöst),
   - `abstand` (unsichtbarer Platzhalter).
-- Ansichten wechseln: `ks://dashboard/<dashboard>/<view-path>`; Unteransichten mit `"subview": true` (Beispiel: Panel → Musik).
+- Ansichten wechseln: `ks://dashboard/<dashboard>/<view-path>`. HA kann native Views seit Kiosk 2026.12.5 über `select.<gerät>_default_dashboard` / `_dashboard_view` schalten (kein root-sed der Start-URL mehr nötig).
+- Popups (ab Kiosk 2026.12.5): native Karte `{"type": "popup", "name": …, "hash": "musik", "cards": [...]}` in einer Section, nimmt dort keinen Platz ein; jede Navigate-Aktion auf `#musik` öffnet sie als Sheet, auch aus Plugin-Karten (`halten_ziel: "#musik"`). Beispiel Panel: langer Druck auf Musik → Popup mit `musik`-Karte + nativer Pill `button_type: slider` (Lautstärke). Keine Header-`entity` bei Geräten, die nicht per Tipp ausgehen sollen (das Header-Symbol schaltet sie).
 - Karten-Keys nur `a-z0-9-` (kein `_`, sonst „Invalid or duplicate dashboard card key“). Setting-Keys dagegen mit `_`. Zahlen-Settings ganzzahlig.
 - Schriftschnitte: Ein Skin nennt nur einen `font`-Basisnamen. Mehrere Schnitte gehen trotzdem, wenn dieselbe Datei `Poppins.ttf` in Unterordnern liegt (`fonts/w300/`, `w500/`, `w600/`) und alle in `fonts` stehen (max. 4). Dann greift `weight` auf den echten Schnitt.
 - Layout: `row`/`column` kennen kein `width`/`height`, nur `box`. Grid-Zeilen haben eine feste Höhe, `fit: true` skaliert nicht herunter → Kartenhöhe über `rows` und `margins` steuern.
