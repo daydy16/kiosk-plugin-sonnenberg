@@ -1,5 +1,6 @@
 # Plugin-ZIP aus /sdcard/Download per UI am Panel installieren (Hold-Modus vorher an)
-S=<geraet>:5555; Z=$1
+. "$(dirname "$0")/geraete.env" || { echo "tools/geraete/geraete.env fehlt (Vorlage: geraete.env.example)"; exit 1; }
+S=$PANEL; Z=$1
 cd "$(dirname "$0")/../.."; export KIOSK=$S
 adb -s $S shell input swipe 2 466 300 466 250; sleep 2; adb -s $S shell input swipe 150 120 150 290 300; sleep 1; adb -s $S shell input swipe 150 120 150 290 300; sleep 1
 python3 tools/tapui.py "Einstellungen" || exit 1

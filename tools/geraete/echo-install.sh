@@ -1,5 +1,6 @@
 # Plugin-ZIP am Echo per UI installieren (Hold-Modus an); danach Bestätigung bei (815,580)
-S=<geraet>:5555; Z=$1
+. "$(dirname "$0")/geraete.env" || { echo "tools/geraete/geraete.env fehlt (Vorlage: geraete.env.example)"; exit 1; }
+S=$ECHO; Z=$1
 cd "$(dirname "$0")/../.."; export KIOSK=$S
 adb -s $S shell input tap 300 50; sleep 2; adb -s $S shell input swipe 2 770 500 770 250; sleep 2
 python3 tools/tapui.py "Einstellungen" || exit 1

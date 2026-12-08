@@ -1,6 +1,7 @@
 # Plugin-ZIP an der Küchen-T550 per UI installieren (Hold-Modus an). Picker zeigt Downloads als Raster,
 # neueste Datei oben links. Danach Bestätigung bei (643,519), dann kill -9 + Start.
-S=<geraet>:5555
+. "$(dirname "$0")/geraete.env" || { echo "tools/geraete/geraete.env fehlt (Vorlage: geraete.env.example)"; exit 1; }
+S=$KUECHE
 cd "$(dirname "$0")/../.."; export KIOSK=$S
 adb -s $S shell input keyevent 224; sleep 2
 adb -s $S shell input swipe 2 630 400 630 250; sleep 2

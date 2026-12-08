@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
 """Packt das Plugin ohne Code als ZIP, wie tools/build.py im Kiosk-Satellite-SDK
-(Manifest, LICENSE, assets/), ohne Java/Android-SDK. Aufruf: python3 tools/pack.py"""
-import hashlib, json, re, zipfile
+(Manifest, LICENSE, assets/), ohne Java/Android-SDK.
+Aufruf: python3 tools/pack.py [--version 1.2.3]
+Schreibt dist/<id>-<version>.zip, .zip.sha256 und dist/kiosk-satellite-plugin.json
+(genau das, was der Release-Workflow an das GitHub-Release hängt)."""
+import argparse, hashlib, json, re, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX = 4 * 1024 * 1024
+ap = argparse.ArgumentParser()
+ap.add_argument('--version', help='Version aus dem Release-Tag (ohne v)')
+args = ap.parse_args()
 manifest_bytes = (ROOT / 'kiosk-satellite-plugin.json').read_bytes()
 m = json.loads(manifest_bytes)
-assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-[a-zA-Z0-9.-]+)?', m['version'])
+if args.version:  # wie plugin_manifest.build_manifest im SDK
+    m['version'] = args.version
+    manifest_bytes = (json.dumps(m, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
+assert len(m['version']) <= 40 and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-[a-zA-Z0-9.-]+)?', m['version']), m['version']
 assert 'entryClass' not in m, 'nur Plugins ohne Code'
 assets = []
 for f in sorted((ROOT / 'assets').rglob('*')):
@@ -37,4 +46,6 @@ with zipfile.ZipFile(pkg, 'w', zipfile.ZIP_DEFLATED) as z:
         add(z, name, f.read_bytes())
 assert pkg.stat().st_size <= MAX
 digest = hashlib.sha256(pkg.read_bytes()).hexdigest()
+pkg.with_suffix('.zip.sha256').write_text(f'{digest}  {pkg.name}\n')
+(out / 'kiosk-satellite-plugin.json').write_bytes(manifest_bytes)
 print(f'{pkg}\n{pkg.stat().st_size} Bytes, SHA-256 {digest}')

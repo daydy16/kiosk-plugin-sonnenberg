@@ -1,6 +1,6 @@
 import re, subprocess, sys, time
 import os
-K = os.environ.get('KIOSK', '<geraet>:5555')
+K = os.environ.get('KIOSK') or sys.exit('KIOSK=<adresse:5555> setzen (siehe tools/geraete/geraete.env)')
 def dump():
     return subprocess.run(['adb', '-s', K, 'shell', 'sh', '/data/local/tmp/ui.sh'], capture_output=True, text=True).stdout
 def find(text, s=None):
