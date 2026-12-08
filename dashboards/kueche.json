@@ -1,0 +1,111 @@
+{
+ "schema": 1,
+ "id": "kueche",
+ "path": "kueche",
+ "title": "Küche",
+ "icon": "mdi:silverware-fork-knife",
+ "views": [
+  {
+   "path": "start",
+   "title": "Küche",
+   "icon": "mdi:silverware-fork-knife",
+   "max_columns": 2,
+   "fit": true,
+   "column_widths": [
+    1,
+    1.05
+   ],
+   "margins": {
+    "top": 160,
+    "left": 38,
+    "right": 38,
+    "bottom": 20
+   },
+   "sections": [
+    {
+     "column": 0,
+     "cards": [
+      {
+       "type": "plugin:sonnenberg-kiosk/clock",
+       "grid_options": {
+        "columns": 12,
+        "rows": 3
+       },
+       "date_size": 23,
+       "time_size": 150
+      },
+      {
+       "type": "plugin:sonnenberg-kiosk/temperatures",
+       "entity": "climate.kuche",
+       "grid_options": {
+        "columns": 12,
+        "rows": 1
+       },
+       "weather": "weather.ak_stuttgart",
+       "step_tenths": 5
+      },
+      {
+       "type": "plugin:sonnenberg-kiosk/forecast",
+       "entity": "weather.ak_stuttgart",
+       "grid_options": {
+        "columns": 12,
+        "rows": 2
+       }
+      }
+     ]
+    },
+    {
+     "column": 1,
+     "cards": [
+      {
+       "type": "plugin:sonnenberg-kiosk/spacer",
+       "grid_options": {
+        "columns": 12,
+        "rows": 1
+       }
+      },
+      {
+       "type": "plugin:sonnenberg-kiosk/light",
+       "entity": "light.kueche_group",
+       "label": "Alles",
+       "icon": "mdi:lightbulb-group-outline",
+       "grid_options": {
+        "columns": 4,
+        "rows": 2
+       }
+      },
+      {
+       "type": "plugin:sonnenberg-kiosk/light",
+       "entity": "light.yeelight_deckenlampe_kuche",
+       "label": "Decke",
+       "icon": "mdi:ceiling-light-outline",
+       "grid_options": {
+        "columns": 4,
+        "rows": 2
+       }
+      },
+      {
+       "type": "plugin:sonnenberg-kiosk/light",
+       "entity": "light.kuchenstrips",
+       "label": "Strips",
+       "icon": "mdi:led-strip-variant",
+       "grid_options": {
+        "columns": 4,
+        "rows": 2
+       }
+      },
+      {
+       "type": "plugin:sonnenberg-kiosk/music",
+       "entity": "media_player.kuche_sonos_ma",
+       "grid_options": {
+        "columns": 12,
+        "rows": 3
+       },
+       "room": "Küche"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -2,8 +2,8 @@
  "type": "column",
  "shell": false,
  "fill": true,
- "align": "=config.ausrichtung ?? 'start'",
- "justify": "=config.senkrecht ?? 'center'",
+ "align": "=config.align ?? 'start'",
+ "justify": "=config.valign ?? 'center'",
  "tap": {
   "action": "none"
  },
@@ -11,20 +11,20 @@
   {
    "type": "text",
    "text": "=str(now.hour) + ':' + pad(now.minute, 2)",
-   "size": "=config.groesse ?? 150",
+   "size": "=config.time_size ?? 150",
    "weight": "light",
    "line_height": 1.0,
    "spacing": -4,
    "max_lines": 1,
-   "align": "=config.ausrichtung ?? 'start'"
+   "align": "=config.align ?? 'start'"
   },
   {
    "type": "text",
    "text": "=date(now.iso, 'EEEE, d. MMMM')",
-   "size": "=config.datum_groesse ?? 23",
+   "size": "=config.date_size ?? 23",
    "color": "skin.muted",
    "max_lines": 1,
-   "align": "=config.ausrichtung ?? 'start'"
+   "align": "=config.align ?? 'start'"
   }
  ]
 }

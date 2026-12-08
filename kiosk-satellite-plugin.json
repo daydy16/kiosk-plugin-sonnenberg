@@ -3,10 +3,10 @@
  "apiVersion": 1,
  "id": "sonnenberg-kiosk",
  "name": "Sonnenberg Kiosk",
- "version": "0.1.12",
+ "version": "0.2.0",
  "minAndroidSdk": 24,
  "minAppVersion": "2026.12.3",
- "description": "Skin und Karten im Stil der Sonnenberg-Kiosk-Entwuerfe: grosse Uhr, Temperatur-Pillen, Vorhersage, Licht-Kacheln, Musik. Kein Code.",
+ "description": "Skin and cards for Kiosk Satellite native dashboards: big clock, temperature pills, forecast, light buttons, scenes, music. Files only, no code.",
  "author": "David Fankhaenel",
  "license": "Apache-2.0",
  "capabilities": [
@@ -30,80 +30,80 @@
   ],
   "cards": [
    {
-    "key": "uhr",
-    "name": "Grosse Uhr",
-    "description": "Uhrzeit und Datum ohne Kasten, wie auf den Kiosk-Entwuerfen.",
+    "key": "clock",
+    "name": "Big clock",
+    "description": "Time and date without a card.",
     "icon": "mdi:clock-outline",
     "group": "layout",
-    "template": "cards/uhr.json",
+    "template": "cards/clock.json",
     "size": {
      "columns": 12,
      "rows": 3
     },
     "settings": [
      {
-      "key": "groesse",
+      "key": "time_size",
       "type": "number",
-      "name": "Schriftgroesse Uhr",
+      "name": "Time size",
       "min": 40,
       "max": 260,
       "step": 2,
       "default": 150
      },
      {
-      "key": "datum_groesse",
+      "key": "date_size",
       "type": "number",
-      "name": "Schriftgroesse Datum",
+      "name": "Date size",
       "min": 10,
       "max": 48,
       "step": 1,
       "default": 23
      },
      {
-      "key": "ausrichtung",
+      "key": "align",
       "type": "select",
-      "name": "Ausrichtung",
+      "name": "Horizontal alignment",
       "default": "start",
       "options": [
        {
         "value": "start",
-        "label": "Links"
+        "label": "Left"
        },
        {
         "value": "center",
-        "label": "Mitte"
+        "label": "Centre"
        }
       ]
      },
      {
-      "key": "senkrecht",
+      "key": "valign",
       "type": "select",
-      "name": "Senkrecht",
+      "name": "Vertical alignment",
       "default": "center",
       "options": [
        {
         "value": "start",
-        "label": "Oben"
+        "label": "Top"
        },
        {
         "value": "center",
-        "label": "Mitte"
+        "label": "Centre"
        },
        {
         "value": "end",
-        "label": "Unten"
+        "label": "Bottom"
        }
       ]
      }
     ]
    },
    {
-    "key": "temperaturen",
-    "name": "Temperaturen",
-    "description": "Pille Draussen und Heizungs-Kapsel mit Minus/Plus.",
+    "key": "temperatures",
+    "name": "Temperatures",
+    "description": "Outdoor pill, optional indoor pill, heating capsule with minus/plus and a heater button.",
     "icon": "mdi:thermometer",
     "group": "controls",
-    "template": "cards/temperaturen.json",
+    "template": "cards/temperatures.json",
     "size": {
      "columns": 12,
      "rows": 1
@@ -112,56 +112,56 @@
      {
       "key": "entity",
       "type": "entity",
-      "name": "Heizung (Kapsel, optional)",
+      "name": "Thermostat (capsule, optional)",
       "domains": [
        "climate"
       ]
      },
      {
-      "key": "wetter",
+      "key": "weather",
       "type": "entity",
-      "name": "Wetter",
+      "name": "Weather",
       "domains": [
        "weather"
       ]
      },
      {
-      "key": "innen",
+      "key": "indoor",
       "type": "entity",
-      "name": "Innentemperatur (Pille, optional)",
+      "name": "Indoor temperature (pill, optional)",
       "domains": [
        "sensor"
       ]
      },
      {
-      "key": "schritt_zehntel",
+      "key": "step_tenths",
       "type": "number",
-      "name": "Schritt in Zehntel-Grad",
+      "name": "Step in tenths of a degree",
       "min": 1,
       "max": 20,
       "step": 1,
       "default": 5
      },
      {
-      "key": "ausrichtung",
+      "key": "align",
       "type": "select",
-      "name": "Ausrichtung",
+      "name": "Alignment",
       "default": "start",
       "options": [
        {
         "value": "start",
-        "label": "Links"
+        "label": "Left"
        },
        {
         "value": "center",
-        "label": "Mitte"
+        "label": "Centre"
        }
       ]
      },
      {
-      "key": "luefter",
+      "key": "heater",
       "type": "entity",
-      "name": "Heizluefter (optional)",
+      "name": "Heater (optional)",
       "domains": [
        "fan",
        "switch",
@@ -170,26 +170,26 @@
       ]
      },
      {
-      "key": "luefter_icon",
+      "key": "heater_icon",
       "type": "icon",
-      "name": "Symbol Heizluefter",
+      "name": "Heater icon",
       "default": "mdi:heat-wave"
      },
      {
-      "key": "draussen_text",
+      "key": "outdoor_label",
       "type": "switch",
-      "name": "Wort Draussen zeigen",
+      "name": "Show outdoor label",
       "default": true
      }
     ]
    },
    {
-    "key": "vorhersage",
-    "name": "Vorhersage 5 Tage",
-    "description": "Fuenf Tage nebeneinander: Tag, Symbol, Hoch, Tief.",
+    "key": "forecast",
+    "name": "5-day forecast",
+    "description": "Five days side by side: day, filled colour icon, high, low.",
     "icon": "mdi:weather-partly-cloudy",
     "group": "information",
-    "template": "cards/vorhersage.json",
+    "template": "cards/forecast.json",
     "size": {
      "columns": 12,
      "rows": 3
@@ -198,7 +198,7 @@
      {
       "key": "entity",
       "type": "entity",
-      "name": "Wetter",
+      "name": "Weather",
       "domains": [
        "weather"
       ]
@@ -206,12 +206,12 @@
     ]
    },
    {
-    "key": "licht",
-    "name": "Licht-Kachel",
-    "description": "Runder Knopf, der beim Einschalten bernsteinfarben leuchtet.",
+    "key": "light",
+    "name": "Light button",
+    "description": "Round button that glows amber when on. Tap toggles, hold opens more info.",
     "icon": "mdi:lightbulb-outline",
     "group": "controls",
-    "template": "cards/licht.json",
+    "template": "cards/light.json",
     "size": {
      "columns": 4,
      "rows": 3
@@ -220,7 +220,7 @@
      {
       "key": "entity",
       "type": "entity",
-      "name": "Licht",
+      "name": "Light",
       "domains": [
        "light",
        "switch",
@@ -232,21 +232,21 @@
       "key": "label",
       "type": "text",
       "name": "Name",
-      "placeholder": "Vom Geraet"
+      "placeholder": "From the entity"
      },
      {
-      "key": "knopf",
+      "key": "button_size",
       "type": "number",
-      "name": "Knopfgroesse",
+      "name": "Button size",
       "min": 32,
       "max": 120,
       "step": 2,
       "default": 64
      },
      {
-      "key": "schrift",
+      "key": "label_size",
       "type": "number",
-      "name": "Schriftgroesse Name",
+      "name": "Name size",
       "min": 10,
       "max": 32,
       "step": 1,
@@ -255,12 +255,12 @@
     ]
    },
    {
-    "key": "musik-knopf",
-    "name": "Musik-Knopf",
-    "description": "Runder Play/Pause-Knopf wie die Licht-Kachel; zeigt den Titel, solange Musik laeuft.",
+    "key": "music-button",
+    "name": "Music button",
+    "description": "Round play/pause button; shows the title while playing. Hold opens a popup or view.",
     "icon": "mdi:play-circle-outline",
     "group": "controls",
-    "template": "cards/musik-knopf.json",
+    "template": "cards/music-button.json",
     "size": {
      "columns": 3,
      "rows": 2
@@ -278,41 +278,41 @@
       "key": "label",
       "type": "text",
       "name": "Name",
-      "placeholder": "Musik"
+      "placeholder": "Music"
      },
      {
-      "key": "knopf",
+      "key": "button_size",
       "type": "number",
-      "name": "Knopfgroesse",
+      "name": "Button size",
       "min": 32,
       "max": 120,
       "step": 2,
       "default": 64
      },
      {
-      "key": "schrift",
+      "key": "label_size",
       "type": "number",
-      "name": "Schriftgroesse Name",
+      "name": "Name size",
       "min": 10,
       "max": 32,
       "step": 1,
       "default": 16
      },
      {
-      "key": "halten_ziel",
+      "key": "hold_target",
       "type": "text",
-      "name": "Lang druecken oeffnet (Pfad)",
-      "placeholder": "ks://dashboard/arbeitszimmer/musik"
+      "name": "Hold opens (path or #popup)",
+      "placeholder": "#music"
      }
     ]
    },
    {
-    "key": "szene",
-    "name": "Szene",
-    "description": "Pille mit Symbol, startet eine Szene oder ein Skript.",
+    "key": "scene",
+    "name": "Scene",
+    "description": "Pill with an icon that runs a scene or script.",
     "icon": "mdi:palette-outline",
     "group": "controls",
-    "template": "cards/szene.json",
+    "template": "cards/scene.json",
     "size": {
      "columns": 4,
      "rows": 1
@@ -321,7 +321,7 @@
      {
       "key": "entity",
       "type": "entity",
-      "name": "Szene oder Skript",
+      "name": "Scene or script",
       "domains": [
        "scene",
        "script"
@@ -331,27 +331,27 @@
       "key": "label",
       "type": "text",
       "name": "Name",
-      "placeholder": "Vom Geraet"
+      "placeholder": "From the entity"
      },
      {
       "key": "icon",
       "type": "icon",
-      "name": "Symbol",
+      "name": "Icon",
       "default": "mdi:palette-outline"
      },
      {
-      "key": "schrift",
+      "key": "label_size",
       "type": "number",
-      "name": "Schriftgroesse",
+      "name": "Name size",
       "min": 10,
       "max": 32,
       "step": 1,
       "default": 19
      },
      {
-      "key": "symbol_groesse",
+      "key": "icon_size",
       "type": "number",
-      "name": "Symbolgroesse",
+      "name": "Icon size",
       "min": 14,
       "max": 48,
       "step": 1,
@@ -360,12 +360,12 @@
     ]
    },
    {
-    "key": "musik",
-    "name": "Musik",
-    "description": "Cover, Titel, Interpret und Vor/Play/Weiter.",
+    "key": "music",
+    "name": "Music",
+    "description": "Cover, title, artist and previous/play/next, aligned to the cover.",
     "icon": "mdi:music",
     "group": "controls",
-    "template": "cards/musik.json",
+    "template": "cards/music.json",
     "size": {
      "columns": 12,
      "rows": 4
@@ -380,24 +380,24 @@
       ]
      },
      {
-      "key": "raum",
+      "key": "room",
       "type": "text",
-      "name": "Raum (wenn nichts laeuft)",
-      "placeholder": "Kueche"
+      "name": "Room (shown when idle)",
+      "placeholder": "Kitchen"
      },
      {
-      "key": "cover",
+      "key": "cover_size",
       "type": "number",
-      "name": "Covergroesse",
+      "name": "Cover size",
       "min": 80,
       "max": 260,
       "step": 2,
       "default": 172
      },
      {
-      "key": "titel_groesse",
+      "key": "title_size",
       "type": "number",
-      "name": "Schriftgroesse Titel",
+      "name": "Title size",
       "min": 12,
       "max": 36,
       "step": 1,
@@ -406,38 +406,12 @@
     ]
    },
    {
-    "key": "zurueck",
-    "name": "Zurueck",
-    "description": "Pfeil zurueck zu einer anderen Ansicht.",
-    "icon": "mdi:arrow-left",
-    "group": "layout",
-    "template": "cards/zurueck.json",
-    "size": {
-     "columns": 12,
-     "rows": 1
-    },
-    "settings": [
-     {
-      "key": "ziel",
-      "type": "text",
-      "name": "Ziel (Pfad)",
-      "placeholder": "ks://dashboard/arbeitszimmer/start"
-     },
-     {
-      "key": "label",
-      "type": "text",
-      "name": "Text",
-      "placeholder": "Zurueck"
-     }
-    ]
-   },
-   {
-    "key": "abstand",
-    "name": "Abstand",
-    "description": "Unsichtbarer Platzhalter, um Spalten auszurichten.",
+    "key": "spacer",
+    "name": "Spacer",
+    "description": "Invisible placeholder to line up columns.",
     "icon": "mdi:arrow-expand-vertical",
     "group": "layout",
-    "template": "cards/abstand.json",
+    "template": "cards/spacer.json",
     "size": {
      "columns": 12,
      "rows": 1

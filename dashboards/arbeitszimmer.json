@@ -1,0 +1,133 @@
+{
+ "schema": 1,
+ "id": "arbeitszimmer",
+ "path": "arbeitszimmer",
+ "title": "Arbeitszimmer",
+ "icon": "mdi:desk",
+ "views": [
+  {
+   "path": "start",
+   "title": "Arbeitszimmer",
+   "icon": "mdi:desk",
+   "max_columns": 1,
+   "fit": true,
+   "margins": {
+    "top": 14,
+    "left": 16,
+    "right": 16,
+    "bottom": 16
+   },
+   "sections": [
+    {
+     "column": 0,
+     "cards": [
+      {
+       "type": "plugin:sonnenberg-kiosk/clock",
+       "grid_options": {
+        "columns": 12,
+        "rows": 4
+       },
+       "date_size": 20,
+       "align": "center",
+       "valign": "end",
+       "time_size": 132
+      },
+      {
+       "type": "plugin:sonnenberg-kiosk/temperatures",
+       "entity": "climate.arbeitszimmer",
+       "grid_options": {
+        "columns": 12,
+        "rows": 2
+       },
+       "weather": "weather.ak_stuttgart",
+       "step_tenths": 5,
+       "align": "center",
+       "heater": "fan.arbeitszimmer_heizungsventi",
+       "outdoor_label": false
+      },
+      {
+       "type": "plugin:sonnenberg-kiosk/light",
+       "entity": "light.yeelight_deckenlampe_arbeitszimmer",
+       "label": "Decke",
+       "icon": "mdi:ceiling-light-outline",
+       "grid_options": {
+        "columns": 3,
+        "rows": 2
+       },
+       "button_size": 52,
+       "label_size": 15
+      },
+      {
+       "type": "plugin:sonnenberg-kiosk/light",
+       "entity": "light.arbeitszimmerstrips",
+       "label": "Strips",
+       "icon": "mdi:led-strip-variant",
+       "grid_options": {
+        "columns": 3,
+        "rows": 2
+       },
+       "button_size": 52,
+       "label_size": 15
+      },
+      {
+       "type": "plugin:sonnenberg-kiosk/light",
+       "entity": "light.ikea_filament_leuchte",
+       "label": "Filament",
+       "icon": "mdi:lightbulb-on-outline",
+       "grid_options": {
+        "columns": 3,
+        "rows": 2
+       },
+       "button_size": 52,
+       "label_size": 15
+      },
+      {
+       "type": "plugin:sonnenberg-kiosk/music-button",
+       "entity": "media_player.arbeitszimmer_denon_ma",
+       "label": "Musik",
+       "icon": "mdi:play",
+       "grid_options": {
+        "columns": 3,
+        "rows": 2
+       },
+       "button_size": 52,
+       "label_size": 15,
+       "hold_target": "#music"
+      },
+      {
+       "type": "popup",
+       "name": "Musik",
+       "hash": "music",
+       "icon": "mdi:music",
+       "auto_close": 60000,
+       "cards": [
+        {
+         "type": "plugin:sonnenberg-kiosk/music",
+         "entity": "media_player.arbeitszimmer_denon_ma",
+         "grid_options": {
+          "columns": 12,
+          "rows": 4
+         },
+         "room": "Arbeitszimmer",
+         "cover_size": 150,
+         "title_size": 19
+        },
+        {
+         "type": "pill",
+         "button_type": "slider",
+         "entity": "media_player.arbeitszimmer_denon_ma",
+         "name": "Lautstärke",
+         "icon": "mdi:volume-high",
+         "grid_options": {
+          "columns": 12,
+          "rows": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

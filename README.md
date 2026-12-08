@@ -1,75 +1,57 @@
-# Sonnenberg Kiosk – Kiosk-Satellite-Plugin (ohne Code)
+# Sonnenberg Kiosk
 
-Skin + Karten für die **nativen Dashboards** von Kiosk Satellite (ab 2026.12.3), nachgebaut nach den button-card-Entwürfen (`kiosk-entwuerfe`, Palette `ks_dark`). Läuft ohne WebView, deutlich flüssiger und mit rund 100–300 MB weniger RAM pro Gerät.
+A files-only [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) plugin: a skin and a set of cards for the app's native dashboards (Kiosk Satellite 2026.12.3 or later). Made for my own kiosks; the texts the cards show are German.
 
-## Geräte (Stand 07.12.2026, alle auf v0.1.12)
+## What's inside
 
-| Gerät | Dashboard (Datei) | Start-URL | Rollback-Start-URL |
-|---|---|---|---|
-| Echo Show 8 Wohnzimmer (Fleet-Leader, 1280×800) | `wohnzimmer.dashboard.json` | `ks://dashboard/wohnzimmer` | `http://<home-assistant>:8123/kiosk-entwuerfe/echo` |
-| Küche T550 (1024×768) | `kueche.dashboard.json` | `ks://dashboard/kueche` | Skin `default` + altes Dashboard aus git |
-| NSPanel Pro 2 Arbeitszimmer (480×480) | `arbeitszimmer.dashboard.json` | `ks://dashboard/arbeitszimmer` | `http://<home-assistant>:8123/kiosk-entwuerfe/panel` |
+- **Skin `sonnenberg`**: dark gradient, borderless cards, amber "on" tint, Poppins in four weights.
+- **Cards** (`plugin:sonnenberg-kiosk/<key>`):
 
-Geräte-Adressen stehen nicht im Repo: `tools/geraete/geraete.env.example` nach `tools/geraete/geraete.env` kopieren (git-ignoriert) und die adb-Adressen eintragen. Alle Skripte unter `tools/geraete/` lesen sie von dort; `tools/tapui.py` braucht `KIOSK=<adresse:5555>`.
+| Key | What it shows |
+|---|---|
+| `clock` | Big time and date, no card |
+| `temperatures` | Outdoor pill, optional indoor pill, thermostat capsule with −/+, heater button |
+| `forecast` | Five days with filled colour icons |
+| `light` | Round button that glows when on; hold opens more info |
+| `music-button` | Round play/pause button; hold opens a popup or view (`hold_target`, e.g. `#music`) |
+| `scene` | Pill that runs a scene or script |
+| `music` | Cover, title and previous/play/next, aligned to the cover |
+| `spacer` | Invisible placeholder |
 
-Skin-Pref überall `plugin:sonnenberg-kiosk/sonnenberg`, Hintergrund `theme`, UI/Text 100 %.
-Fleet: Seit den App-Neustarts am 07.12. ~20:35 liegen alle drei Dashboard-Dateien auf allen drei Geräten (der Leader Echo verteilt sie). Eine Dashboard-Änderung also immer auch auf den Echo schreiben, sonst überschreibt die Fleet sie womöglich wieder. Plugins und Design-Prefs teilt die Fleet nicht → pro Gerät installieren.
-Kamera: Die Klingel öffnet native Kiosk-„Camera views“ (`camera.config`, `select.*_camera_view`, Script `kiosk_kamera`), nicht die Dashboards hier.
+`dashboards/` holds the three dashboards I run (kitchen, living room, study) as examples.
 
-## Skin und Karten
+## Install
 
-- Skin `sonnenberg`: Poppins in vier Schnitten (Regular, Light, Medium, SemiBold), Karten `rgba(255,255,255,.065)` ohne Rand, an = Bernstein-Tönung, Verlauf `#272b33 → #0f1013`. Hell-Variante = `ks_light`.
-- Karten (`plugin:sonnenberg-kiosk/<key>`):
-  - `uhr` (rahmenlos; `groesse`, `datum_groesse`, `ausrichtung` start|center, `senkrecht` start|center|end),
-  - `temperaturen` (Draußen-Pille; optional Drinnen-Pille `innen` (Sensor), Heizungs-Kapsel −/+ `entity` (setzt `climate.set_temperature` direkt), Heizlüfter-Knopf `luefter`; `draussen_text`, `ausrichtung`),
-  - `vorhersage` (5 Tage, farbige Symbole aus `path`-Blöcken, weil Kiosk mdi-Wettersymbole nur als Umriss zeichnet),
-  - `licht` (Knopf mit Glow per Radialverlauf; `knopf`, `schrift`; Blur gibt es auf dem T550 nicht),
-  - `musik-knopf` (runder Play/Pause-Knopf, zeigt den Titel; `halten_ziel`: langes Drücken öffnet diese Ansicht oder ein Popup (`#name`), denn das More-Info zeigt im Leerlauf nur „Leerlauf“),
-  - `szene` (Pille mit Symbol, `homeassistant.turn_on` auf Szene/Skript; `schrift`, `symbol_groesse`),
-  - `musik` (Cover + Vor/Play/Weiter, Titel bündig zur Cover-Oberkante, Knöpfe zur Unterkante; `cover`, `titel_groesse`),
-  - `zurueck` (Pfeil zu einer anderen Ansicht, `ziel`; am Panel durch das Popup abgelöst),
-  - `abstand` (unsichtbarer Platzhalter).
-- Ansichten wechseln: `ks://dashboard/<dashboard>/<view-path>`. HA kann native Views seit Kiosk 2026.12.5 über `select.<gerät>_default_dashboard` / `_dashboard_view` schalten (kein root-sed der Start-URL mehr nötig).
-- Popups (ab Kiosk 2026.12.5): native Karte `{"type": "popup", "name": …, "hash": "musik", "cards": [...]}` in einer Section, nimmt dort keinen Platz ein; jede Navigate-Aktion auf `#musik` öffnet sie als Sheet, auch aus Plugin-Karten (`halten_ziel: "#musik"`). Beispiel Panel: langer Druck auf Musik → Popup mit `musik`-Karte + nativer Pill `button_type: slider` (Lautstärke). Keine Header-`entity` bei Geräten, die nicht per Tipp ausgehen sollen (das Header-Symbol schaltet sie).
-- Karten-Keys nur `a-z0-9-` (kein `_`, sonst „Invalid or duplicate dashboard card key“). Setting-Keys dagegen mit `_`. Zahlen-Settings ganzzahlig.
-- Schriftschnitte: Ein Skin nennt nur einen `font`-Basisnamen. Mehrere Schnitte gehen trotzdem, wenn dieselbe Datei `Poppins.ttf` in Unterordnern liegt (`fonts/w300/`, `w500/`, `w600/`) und alle in `fonts` stehen (max. 4). Dann greift `weight` auf den echten Schnitt.
-- Layout: `row`/`column` kennen kein `width`/`height`, nur `box`. Grid-Zeilen haben eine feste Höhe, `fit: true` skaliert nicht herunter → Kartenhöhe über `rows` und `margins` steuern.
-- Template-Doku: SDK `docs/dashboard-skins.md`, `docs/dashboard-cards.md` (github.com/jxlarrea/kiosk-satellite-plugins).
+Plugin Manager → **Add plugin** → `https://github.com/daydy16/kiosk-plugin-sonnenberg`, turn it on, then pick the **Sonnenberg** skin under Native Dashboards → User Interface.
 
-## Bauen
+## Release
+
+Bump `version` in `kiosk-satellite-plugin.json`, commit, then publish a release tagged `v<version>`:
 
 ```sh
-python3 tools/pack.py                    # → dist/sonnenberg-kiosk-<version>.zip (+ .sha256, Manifest)
-python3 tools/pack.py --version 1.2.3    # Version überschreiben (macht der Release-Workflow aus dem Tag)
+gh release create v0.2.0 --title v0.2.0 --notes "…"
 ```
 
-`tools/pack.py` packt wie `tools/build.py` aus dem SDK (Manifest, LICENSE, `assets/`), ohne Java/Android-SDK. Version im Manifest hochzählen.
+`.github/workflows/release.yml` packs the plugin with `tools/pack.py` and attaches the ZIP, its checksum and the manifest. Kiosk only accepts files uploaded by `github-actions[bot]`, so never attach them by hand. Kiosk has no auto-update yet: use the update button on the plugin.
 
-## Release (für „Plugin hinzufügen“)
+## Development
 
-1. Änderungen committen und pushen, Version im Manifest hochzählen.
-2. GitHub-Release mit Tag `v<version>` veröffentlichen (kein Entwurf, keine Vorabversion), z. B. `gh release create v0.1.13 --title v0.1.13 --notes "…"`.
-3. Der Workflow `.github/workflows/release.yml` baut mit `tools/pack.py` und hängt ZIP, `.zip.sha256` und Manifest an. Kiosk akzeptiert nur Dateien, die `github-actions[bot]` hochgeladen hat, also nie von Hand anhängen.
-4. Am Kiosk: Plugin-Manager → Plugin hinzufügen → `daydy16/kiosk-plugin-sonnenberg`. Updates über den Update-Knopf am Eintrag (automatische Updates kann Kiosk noch nicht).
+```sh
+python3 tools/pack.py                       # dist/sonnenberg-kiosk-<version>.zip
+tools/devices/deploy.sh kueche KITCHEN      # push a dashboard and restart the app
+```
 
-Wechsel von ZIP auf GitHub: Eine ZIP-Installation lässt sich nicht durch die GitHub-Version ersetzen → erst deinstallieren, dann aus GitHub installieren, einschalten, Skin-Pref prüfen (`tools/set-skin-prefs.sh`). Solange das Plugin fehlt, zeigen die Dashboards den Standard-Skin.
+`deploy.sh` reads the kiosks' adb addresses from `tools/devices/devices.env` (copy `devices.env.example`) and needs adb root. The Echo leads the fleet and hands dashboards to the others, so the script always includes it. `tools/devices/skin-prefs.sh` sets the skin prefs on a kiosk.
 
-## Installieren / aktualisieren per ZIP (Entwicklertest, adb root)
+Things worth knowing when editing templates:
 
-Kiosk installiert aus GitHub nur **öffentliche** Repos mit Release aus GitHub Actions (siehe oben). Zum Testen eines lokalen Builds geht ZIP:
+- Card keys allow `a-z0-9-` only; number settings are integers.
+- A skin names one font, but several weights work if the same `Poppins.ttf` sits in subfolders (`fonts/w300/`, …) and all are listed in `fonts`.
+- `row` and `column` take no `width`/`height`; wrap them in a `box`.
+- Grid rows have a fixed height and `fit` does not shrink them: size cards with `rows` and the view's `margins`.
+- Kiosk draws mdi weather icons as outlines, hence the `path` icons in `forecast`.
+- A native `popup` card opens on any navigate action to `#<hash>`, plugin cards included. Leave out the popup's header `entity` if a tap on its icon should not toggle the device.
 
-1. Hold-Modus des Geräts an (`switch.<gerät>_hold_mode`), Bildschirmschoner aus.
-2. ZIP nach `/sdcard/Download/`, dann `tools/geraete/az-install.sh <zipname-ohne-.zip>` (Panel) bzw. `echo-install.sh` (Echo) oder `kueche-install.sh` (Küche, nimmt die neueste Datei) → Bestätigen „Vertrauen und installieren“.
-3. Neue Plugins kommen deaktiviert an → Schalter am Eintrag einschalten. Updates behalten den Status.
-4. Hold-Modus aus.
+## License
 
-Fallen:
-- Menü-Wisch vom linken Rand nur im **leeren Bereich** unter den Karten (Panel y≈466, Echo y≈770), sonst wischt man über Kacheln.
-- Panel/Echo: Die Android-Dateiauswahl ignoriert Tipper auf die Datei → suchen, dann Tab, Tab, Pfeil links, Enter (steckt in den Skripten).
-- Am Panel war „Plugins aktivieren“ ab Werk aus.
-
-## Dashboard / Prefs ändern
-
-- Dashboard: `tools/geraete/deploy-{az,echo,kueche}.sh` (Datei nach `files/dashboards/`, Owner = App-uid, `restorecon`, App neu starten). Dashboards werden nur beim App-Start gelesen.
-- Neustart: **`kill -9 $(pidof me.jxl.kiosk_satellite)`**, nicht `am force-stop` – das greift am Echo nicht (App läuft weiter und schreibt ihre alten Prefs zurück).
-- Prefs (`shared_prefs/FlutterSharedPreferences.xml`, root-sed): erst editieren, dann **sofort** kill -9. Die App schreibt die Datei bei jeder Einstellungsänderung komplett neu (z. B. Plugin-Schalter, Einstellungen schließen). `tools/set-skin-prefs.sh` macht das für die Design-Prefs; Start-URL per sed auf `flutter.ks.browser.start_url`.
+Apache-2.0. Poppins is under the SIL Open Font License (`assets/fonts/OFL-Poppins.txt`).

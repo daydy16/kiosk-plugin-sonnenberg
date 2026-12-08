@@ -1,7 +1,7 @@
-# Baut das Plugin, sobald ein Release veröffentlicht wird, und hängt die drei Dateien an,
-# die Kiosk Satellite für „Plugin hinzufügen“ verlangt. Hochladen MUSS über github.token
-# laufen (Uploader github-actions[bot]), sonst lehnt Kiosk das Release ab.
-# Plugin ohne Code → kein Java/Android-SDK nötig, tools/pack.py ersetzt tools/build.py.
+# Builds the plugin when a release is published and attaches the three files
+# Kiosk Satellite needs to install it from GitHub. The upload must use
+# github.token (uploader github-actions[bot]), or Kiosk rejects the release.
+# Files only, so tools/pack.py stands in for the SDK's Java build.
 name: Release
 on:
   release:
@@ -18,7 +18,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$GITHUB_REF_TYPE" != "tag" ]; then echo "Auf einem Release-Tag starten, nicht auf einem Branch."; exit 1; fi
+          if [ "$GITHUB_REF_TYPE" != "tag" ]; then echo "Run this on a release tag, not a branch."; exit 1; fi
           gh release view "$GITHUB_REF_NAME"
       - name: Build
         run: python3 tools/pack.py --version "${GITHUB_REF_NAME#v}"

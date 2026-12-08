@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
-"""Packt das Plugin ohne Code als ZIP, wie tools/build.py im Kiosk-Satellite-SDK
-(Manifest, LICENSE, assets/), ohne Java/Android-SDK.
-Aufruf: python3 tools/pack.py [--version 1.2.3]
-Schreibt dist/<id>-<version>.zip, .zip.sha256 und dist/kiosk-satellite-plugin.json
-(genau das, was der Release-Workflow an das GitHub-Release hängt)."""
+"""Package this files-only plugin like tools/build.py from the Kiosk Satellite
+plugin SDK (manifest, LICENSE, assets/), without Java or the Android SDK.
+
+    python3 tools/pack.py [--version 1.2.3]
+
+Writes dist/<id>-<version>.zip, its .sha256 and dist/kiosk-satellite-plugin.json:
+the three files the release workflow attaches to a GitHub release."""
 import argparse, hashlib, json, re, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX = 4 * 1024 * 1024
 ap = argparse.ArgumentParser()
-ap.add_argument('--version', help='Version aus dem Release-Tag (ohne v)')
+ap.add_argument('--version', help='version from the release tag, without the v')
 args = ap.parse_args()
 manifest_bytes = (ROOT / 'kiosk-satellite-plugin.json').read_bytes()
 m = json.loads(manifest_bytes)
-if args.version:  # wie plugin_manifest.build_manifest im SDK
+if args.version:  # as plugin_manifest.build_manifest in the SDK
     m['version'] = args.version
     manifest_bytes = (json.dumps(m, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
 assert len(m['version']) <= 40 and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-[a-zA-Z0-9.-]+)?', m['version']), m['version']
-assert 'entryClass' not in m, 'nur Plugins ohne Code'
+assert 'entryClass' not in m, 'files-only plugins only'
 assets = []
 for f in sorted((ROOT / 'assets').rglob('*')):
     if not f.is_file():
@@ -26,7 +28,7 @@ for f in sorted((ROOT / 'assets').rglob('*')):
     rel = f.relative_to(ROOT / 'assets').as_posix()
     assert all(re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}', p) for p in rel.split('/')), rel
     if f.suffix == '.json':
-        json.loads(f.read_text())  # kaputtes JSON sofort merken
+        json.loads(f.read_text())  # fail early on broken JSON
         assert f.stat().st_size <= 64 * 1024, rel
     assets.append(('assets/' + rel, f))
 out = ROOT / 'dist'

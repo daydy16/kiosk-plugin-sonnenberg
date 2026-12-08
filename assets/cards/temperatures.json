@@ -4,7 +4,7 @@
  "fill": true,
  "gap": 10,
  "align": "center",
- "justify": "=config.ausrichtung ?? 'start'",
+ "justify": "=config.align ?? 'start'",
  "tap": {
   "action": "none"
  },
@@ -28,13 +28,13 @@
     "children": [
      {
       "type": "icon",
-      "icon": "=state(config.wetter) == 'clear-night' ? 'mdi:weather-night' : (state(config.wetter) == 'cloudy' ? 'mdi:weather-cloudy' : (state(config.wetter) == 'exceptional' ? 'mdi:alert-circle-outline' : (state(config.wetter) == 'fog' ? 'mdi:weather-fog' : (state(config.wetter) == 'hail' ? 'mdi:weather-hail' : (state(config.wetter) == 'lightning' ? 'mdi:weather-lightning' : (state(config.wetter) == 'lightning-rainy' ? 'mdi:weather-lightning-rainy' : (state(config.wetter) == 'partlycloudy' ? 'mdi:weather-partly-cloudy' : (state(config.wetter) == 'pouring' ? 'mdi:weather-pouring' : (state(config.wetter) == 'rainy' ? 'mdi:weather-rainy' : (state(config.wetter) == 'snowy' ? 'mdi:weather-snowy' : (state(config.wetter) == 'snowy-rainy' ? 'mdi:weather-snowy-rainy' : (state(config.wetter) == 'sunny' ? 'mdi:weather-sunny' : (state(config.wetter) == 'windy' ? 'mdi:weather-windy' : (state(config.wetter) == 'windy-variant' ? 'mdi:weather-windy-variant' : ('mdi:thermometer')))))))))))))))",
+      "icon": "=state(config.weather) == 'clear-night' ? 'mdi:weather-night' : (state(config.weather) == 'cloudy' ? 'mdi:weather-cloudy' : (state(config.weather) == 'exceptional' ? 'mdi:alert-circle-outline' : (state(config.weather) == 'fog' ? 'mdi:weather-fog' : (state(config.weather) == 'hail' ? 'mdi:weather-hail' : (state(config.weather) == 'lightning' ? 'mdi:weather-lightning' : (state(config.weather) == 'lightning-rainy' ? 'mdi:weather-lightning-rainy' : (state(config.weather) == 'partlycloudy' ? 'mdi:weather-partly-cloudy' : (state(config.weather) == 'pouring' ? 'mdi:weather-pouring' : (state(config.weather) == 'rainy' ? 'mdi:weather-rainy' : (state(config.weather) == 'snowy' ? 'mdi:weather-snowy' : (state(config.weather) == 'snowy-rainy' ? 'mdi:weather-snowy-rainy' : (state(config.weather) == 'sunny' ? 'mdi:weather-sunny' : (state(config.weather) == 'windy' ? 'mdi:weather-windy' : (state(config.weather) == 'windy-variant' ? 'mdi:weather-windy-variant' : ('mdi:thermometer')))))))))))))))",
       "size": 26,
       "color": "skin.muted"
      },
      {
       "type": "text",
-      "text": "=round(attr(config.wetter, 'temperature')) + '°'",
+      "text": "=round(attr(config.weather, 'temperature')) + '°'",
       "size": 24,
       "weight": "semibold"
      },
@@ -43,7 +43,7 @@
       "text": "Draußen",
       "size": 14,
       "color": "skin.muted",
-      "visible": "=config.draussen_text ?? true"
+      "visible": "=config.outdoor_label ?? true"
      }
     ]
    }
@@ -73,7 +73,7 @@
      },
      {
       "type": "text",
-      "text": "=num(state(config.innen)) == null ? '–' : str(round(num(state(config.innen)))) + '°'",
+      "text": "=num(state(config.indoor)) == null ? '–' : str(round(num(state(config.indoor)))) + '°'",
       "size": 24,
       "weight": "semibold"
      },
@@ -82,11 +82,11 @@
       "text": "Drinnen",
       "size": 14,
       "color": "skin.muted",
-      "visible": "=config.draussen_text ?? true"
+      "visible": "=config.outdoor_label ?? true"
      }
     ]
    },
-   "visible": "=config.innen != null && config.innen != ''"
+   "visible": "=config.indoor != null && config.indoor != ''"
   },
   {
    "type": "box",
@@ -114,7 +114,7 @@
         "entity_id": "=entity.id"
        },
        "data": {
-        "temperature": "=clamp(round(entity.attributes.temperature - (config.schritt_zehntel ?? 5) / 10, 1), entity.attributes.min_temp ?? 5, entity.attributes.max_temp ?? 30)"
+        "temperature": "=clamp(round(entity.attributes.temperature - (config.step_tenths ?? 5) / 10, 1), entity.attributes.min_temp ?? 5, entity.attributes.max_temp ?? 30)"
        }
       },
       "child": {
@@ -183,7 +183,7 @@
         "entity_id": "=entity.id"
        },
        "data": {
-        "temperature": "=clamp(round(entity.attributes.temperature + (config.schritt_zehntel ?? 5) / 10, 1), entity.attributes.min_temp ?? 5, entity.attributes.max_temp ?? 30)"
+        "temperature": "=clamp(round(entity.attributes.temperature + (config.step_tenths ?? 5) / 10, 1), entity.attributes.min_temp ?? 5, entity.attributes.max_temp ?? 30)"
        }
       },
       "child": {
@@ -204,18 +204,18 @@
    "radius": 28,
    "align": "center",
    "animate": 250,
-   "visible": "=config.luefter != null && config.luefter != ''",
-   "fill": "=state(config.luefter) == 'on' ? alpha(skin.primary, 0.16) : skin.card",
+   "visible": "=config.heater != null && config.heater != ''",
+   "fill": "=state(config.heater) == 'on' ? alpha(skin.primary, 0.16) : skin.card",
    "tap": {
     "action": "perform-action",
     "perform_action": "homeassistant.toggle",
     "target": {
-     "entity_id": "=config.luefter"
+     "entity_id": "=config.heater"
     }
    },
    "hold": {
     "action": "more-info",
-    "entity": "=config.luefter"
+    "entity": "=config.heater"
    },
    "child": {
     "type": "box",
@@ -224,12 +224,12 @@
     "radius": 22,
     "align": "center",
     "animate": 250,
-    "fill": "=state(config.luefter) == 'on' ? skin.primary : skin.box",
+    "fill": "=state(config.heater) == 'on' ? skin.primary : skin.box",
     "child": {
      "type": "icon",
-     "icon": "=config.luefter_icon ?? 'mdi:heat-wave'",
+     "icon": "=config.heater_icon ?? 'mdi:heat-wave'",
      "size": 24,
-     "color": "=state(config.luefter) == 'on' ? '#1a1612' : skin.muted"
+     "color": "=state(config.heater) == 'on' ? '#1a1612' : skin.muted"
     }
    }
   }

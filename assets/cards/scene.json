@@ -26,13 +26,13 @@
    {
     "type": "icon",
     "icon": "=config.icon ?? card.icon",
-    "size": "=config.symbol_groesse ?? 30",
+    "size": "=config.icon_size ?? 30",
     "color": "skin.primary"
    },
    {
     "type": "text",
     "text": "=config.label ?? card.name",
-    "size": "=config.schrift ?? 19",
+    "size": "=config.label_size ?? 19",
     "weight": "medium",
     "max_lines": 1
    }
