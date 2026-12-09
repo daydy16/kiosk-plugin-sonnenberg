@@ -5,7 +5,8 @@
   "action": "none"
  },
  "hold": {
-  "action": "more-info"
+  "action": "=(player.active ?? false) ? 'player' : 'more-info'",
+  "command": "now_playing"
  },
  "child": {
   "type": "row",
@@ -34,8 +35,8 @@
      },
      {
       "type": "image",
-      "visible": "=(entity.state == 'playing' || entity.state == 'paused') && entity.attributes.entity_picture != null",
-      "src": "=entity.attributes.entity_picture",
+      "visible": "=(player.active ?? false) ? player.artwork != null : ((entity.state == 'playing' || entity.state == 'paused') && entity.attributes.entity_picture != null)",
+      "src": "=(player.active ?? false) ? player.artwork : entity.attributes.entity_picture",
       "width": "=config.cover_size ?? 172",
       "height": "=config.cover_size ?? 172",
       "fit": "cover",
@@ -59,7 +60,7 @@
        "children": [
         {
          "type": "text",
-         "text": "=(entity.state == 'playing' || entity.state == 'paused') ? (entity.attributes.media_title ?? 'Musik') : 'Gerade keine Musik'",
+         "text": "=(player.active ?? false) ? (player.title ?? 'Musik') : ((entity.state == 'playing' || entity.state == 'paused') ? (entity.attributes.media_title ?? 'Musik') : 'Gerade keine Musik')",
          "size": "=config.title_size ?? 21",
          "weight": "semibold",
          "max_lines": 1,
@@ -67,7 +68,7 @@
         },
         {
          "type": "text",
-         "text": "=(entity.state == 'playing' || entity.state == 'paused') ? (entity.attributes.media_artist ?? '') : (config.room ?? '')",
+         "text": "=(player.active ?? false) ? (player.artist ?? '') : ((entity.state == 'playing' || entity.state == 'paused') ? (entity.attributes.media_artist ?? '') : (config.room ?? ''))",
          "size": 15,
          "color": "skin.muted",
          "max_lines": 1
@@ -86,11 +87,12 @@
          "align": "center",
          "fill": "skin.box",
          "tap": {
-          "action": "perform-action",
+          "action": "=(player.active ?? false) ? 'player' : 'perform-action'",
           "perform_action": "media_player.media_previous_track",
           "target": {
            "entity_id": "=entity.id"
-          }
+          },
+          "command": "previous"
          },
          "child": {
           "type": "icon",
@@ -107,15 +109,16 @@
          "align": "center",
          "fill": "#6cc3b5",
          "tap": {
-          "action": "perform-action",
+          "action": "=(player.active ?? false) ? 'player' : 'perform-action'",
           "perform_action": "media_player.media_play_pause",
           "target": {
            "entity_id": "=entity.id"
-          }
+          },
+          "command": "play_pause"
          },
          "child": {
           "type": "icon",
-          "icon": "=entity.state == 'playing' ? 'mdi:pause' : 'mdi:play'",
+          "icon": "=((player.active ?? false) ? player.playing : entity.state == 'playing') ? 'mdi:pause' : 'mdi:play'",
           "size": 29,
           "color": "#1a1612"
          }
@@ -128,11 +131,12 @@
          "align": "center",
          "fill": "skin.box",
          "tap": {
-          "action": "perform-action",
+          "action": "=(player.active ?? false) ? 'player' : 'perform-action'",
           "perform_action": "media_player.media_next_track",
           "target": {
            "entity_id": "=entity.id"
-          }
+          },
+          "command": "next"
          },
          "child": {
           "type": "icon",

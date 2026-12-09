@@ -3,10 +3,10 @@
  "apiVersion": 1,
  "id": "sonnenberg-kiosk",
  "name": "Sonnenberg Kiosk",
- "version": "0.2.0",
+ "version": "0.3.0",
  "minAndroidSdk": 24,
  "minAppVersion": "2026.12.3",
- "description": "Skin and cards for Kiosk Satellite native dashboards: big clock, temperature pills, forecast, light buttons, scenes, music. Files only, no code.",
+ "description": "Skin and cards for Kiosk Satellite native dashboards: big clock, temperature pills, forecast, light buttons, scenes, music, up next. Files only, no code.",
  "author": "David Fankhaenel",
  "license": "Apache-2.0",
  "capabilities": [
@@ -269,7 +269,7 @@
      {
       "key": "entity",
       "type": "entity",
-      "name": "Player",
+      "name": "Fallback player (used while the kiosk's own player is idle)",
       "domains": [
        "media_player"
       ]
@@ -374,7 +374,7 @@
      {
       "key": "entity",
       "type": "entity",
-      "name": "Player",
+      "name": "Fallback player (used while the kiosk's own player is idle)",
       "domains": [
        "media_player"
       ]
@@ -402,6 +402,35 @@
       "max": 36,
       "step": 1,
       "default": 21
+     }
+    ]
+   },
+   {
+    "key": "queue",
+    "name": "Up next",
+    "description": "The next tracks in the kiosk's own player queue; tap one to play it. Needs Kiosk Satellite 2026.12.8.",
+    "icon": "mdi:playlist-music",
+    "group": "controls",
+    "template": "cards/queue.json",
+    "size": {
+     "columns": 12,
+     "rows": 3
+    },
+    "settings": [
+     {
+      "key": "count",
+      "type": "number",
+      "name": "Tracks",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 3
+     },
+     {
+      "key": "empty_text",
+      "type": "text",
+      "name": "Text when nothing is queued",
+      "placeholder": "(empty)"
      }
     ]
    },

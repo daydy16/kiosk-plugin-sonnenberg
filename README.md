@@ -16,6 +16,7 @@ A files-only [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) plug
 | `music-button` | Round play/pause button; hold opens a popup or view (`hold_target`, e.g. `#music`) |
 | `scene` | Pill that runs a scene or script |
 | `music` | Cover, title and previous/play/next, aligned to the cover |
+| `queue` | Up next: the following tracks of the kiosk's own player; tap one to play it (2026.12.8+) |
 | `spacer` | Invisible placeholder |
 
 `dashboards/` holds the three dashboards I run (kitchen, living room, study) as examples.
@@ -50,6 +51,7 @@ Things worth knowing when editing templates:
 - `row` and `column` take no `width`/`height`; wrap them in a `box`.
 - Grid rows have a fixed height and `fit` does not shrink them: size cards with `rows` and the view's `margins`.
 - Kiosk draws mdi weather icons as outlines, hence the `path` icons in `forecast`.
+- `music` and `music-button` follow the kiosk's own player (Settings > Media Player) while it plays (2026.12.8+), and fall back to their `entity` otherwise. A kiosk whose player is AirPlay still shows the room's speaker that way.
 - A native `popup` card opens on any navigate action to `#<hash>`, plugin cards included. Leave out the popup's header `entity` if a tap on its icon should not toggle the device.
 
 ## License

@@ -1,0 +1,112 @@
+{
+ "type": "box",
+ "padding": [
+  4,
+  16,
+  4,
+  16
+ ],
+ "align": "start",
+ "child": {
+  "type": "column",
+  "fill": true,
+  "gap": 6,
+  "children": [
+   {
+    "type": "text",
+    "text": "Als Nächstes",
+    "size": 13,
+    "weight": "semibold",
+    "color": "skin.muted",
+    "visible": "=(player.active ?? false) && len(player.queue) > 1"
+   },
+   {
+    "type": "text",
+    "text": "=config.empty_text ?? ''",
+    "size": 15,
+    "color": "skin.muted",
+    "visible": "=!((player.active ?? false) && len(player.queue) > 1) && (config.empty_text ?? '') != ''"
+   },
+   {
+    "type": "repeat",
+    "items": "=slice(player.queue, 1, 1 + (config.count ?? 3))",
+    "gap": 6,
+    "visible": "=(player.active ?? false)",
+    "template": {
+     "type": "box",
+     "radius": 14,
+     "fill": "skin.box",
+     "padding": [
+      8,
+      12,
+      8,
+      8
+     ],
+     "tap": {
+      "action": "player",
+      "command": "play_item",
+      "id": "=item.id"
+     },
+     "child": {
+      "type": "row",
+      "gap": 12,
+      "align": "center",
+      "children": [
+       {
+        "type": "stack",
+        "width": 40,
+        "height": 40,
+        "children": [
+         {
+          "type": "box",
+          "width": 40,
+          "height": 40,
+          "radius": 8,
+          "align": "center",
+          "child": {
+           "type": "icon",
+           "icon": "mdi:music-note",
+           "size": 20,
+           "color": "skin.muted"
+          }
+         },
+         {
+          "type": "image",
+          "src": "=item.artwork",
+          "visible": "=item.artwork != null",
+          "width": 40,
+          "height": 40,
+          "fit": "cover",
+          "radius": 8
+         }
+        ]
+       },
+       {
+        "type": "column",
+        "flex": 1,
+        "align": "start",
+        "gap": 0,
+        "children": [
+         {
+          "type": "text",
+          "text": "=item.title ?? ''",
+          "size": 15,
+          "weight": "semibold",
+          "max_lines": 1
+         },
+         {
+          "type": "text",
+          "text": "=item.artist ?? ''",
+          "size": 13,
+          "color": "skin.muted",
+          "max_lines": 1
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

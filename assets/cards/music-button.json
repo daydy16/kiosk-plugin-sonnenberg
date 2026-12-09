@@ -5,11 +5,12 @@
  "justify": "center",
  "gap": 4,
  "tap": {
-  "action": "perform-action",
+  "action": "=(player.active ?? false) ? 'player' : 'perform-action'",
   "perform_action": "media_player.media_play_pause",
   "target": {
    "entity_id": "=entity.id"
-  }
+  },
+  "command": "play_pause"
  },
  "hold": {
   "action": "=config.hold_target ? 'navigate' : 'more-info'",
@@ -27,7 +28,7 @@
      "width": "=(config.button_size ?? 64) * 1.44",
      "height": "=(config.button_size ?? 64) * 1.44",
      "radius": "=(config.button_size ?? 64) * 0.72",
-     "visible": "=entity.state == 'playing'",
+     "visible": "=((player.active ?? false) ? player.playing : entity.state == 'playing')",
      "fill": {
       "gradient": {
        "type": "radial",
@@ -53,19 +54,19 @@
      "height": "=config.button_size ?? 64",
      "radius": "=(config.button_size ?? 64) / 2",
      "animate": 250,
-     "fill": "=entity.state == 'playing' ? skin.primary : skin.box",
+     "fill": "=((player.active ?? false) ? player.playing : entity.state == 'playing') ? skin.primary : skin.box",
      "child": {
       "type": "icon",
-      "icon": "=entity.state == 'playing' ? 'mdi:pause' : 'mdi:play'",
+      "icon": "=((player.active ?? false) ? player.playing : entity.state == 'playing') ? 'mdi:pause' : 'mdi:play'",
       "size": "=(config.button_size ?? 64) * 0.52",
-      "color": "=entity.state == 'playing' ? '#1a1612' : skin.muted"
+      "color": "=((player.active ?? false) ? player.playing : entity.state == 'playing') ? '#1a1612' : skin.muted"
      }
     }
    ]
   },
   {
    "type": "text",
-   "text": "=(entity.state == 'playing' && entity.attributes.media_title) ? entity.attributes.media_title : (config.label ?? 'Musik')",
+   "text": "=(player.active ?? false) ? (player.playing && player.title ? player.title : (config.label ?? 'Musik')) : ((entity.state == 'playing' && entity.attributes.media_title) ? entity.attributes.media_title : (config.label ?? 'Musik'))",
    "size": "=config.label_size ?? 16",
    "weight": "semibold",
    "max_lines": 1,

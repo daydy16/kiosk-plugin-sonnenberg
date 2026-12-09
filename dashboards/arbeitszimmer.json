@@ -122,6 +122,14 @@
           "columns": 12,
           "rows": 1
          }
+        },
+        {
+         "type": "plugin:sonnenberg-kiosk/queue",
+         "count": 3,
+         "grid_options": {
+          "columns": 12,
+          "rows": 3
+         }
         }
        ]
       }
