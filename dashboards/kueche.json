@@ -58,10 +58,19 @@
      "column": 1,
      "cards": [
       {
-       "type": "plugin:sonnenberg-kiosk/spacer",
+       "type": "timers",
+       "title": "Timer",
+       "style": "bar",
+       "layout": "horizontal",
+       "timer_input": "buttons",
+       "quick_timers": [
+        1,
+        5,
+        10,
+        15
+       ],
        "grid_options": {
-        "columns": 12,
-        "rows": 1
+        "columns": 12
        }
       },
       {
