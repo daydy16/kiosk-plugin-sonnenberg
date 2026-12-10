@@ -21,6 +21,17 @@ if args.version:  # as plugin_manifest.build_manifest in the SDK
     manifest_bytes = (json.dumps(m, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
 assert len(m['version']) <= 40 and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-[a-zA-Z0-9.-]+)?', m['version']), m['version']
 assert 'entryClass' not in m, 'files-only plugins only'
+# Name limits as PluginManifest.kt in Kiosk Satellite (it refuses the update otherwise)
+assert len(m['name']) <= 80, m['name']
+for s in m.get('dashboard', {}).get('skins', []):
+    assert len(s['name']) <= 40, s['name']
+for c in m.get('dashboard', {}).get('cards', []):
+    assert len(c['name']) <= 40, c['name']
+    assert len(c.get('description', '')) <= 120, c['key'] + ': description over 120 characters'
+    for s in c.get('settings', []):
+        assert len(s['name']) <= 40, f"{c['key']}.{s['key']}: name over 40 characters"
+        assert s['key'] not in {'type', 'grid_options', 'visibility', 'tap_action', 'hold_action', 'double_tap_action', 'view_layout', 'layout_options', 'background_color'}, s['key']
+        assert len(s.get('placeholder', '')) <= 120, s['key']
 assets = []
 for f in sorted((ROOT / 'assets').rglob('*')):
     if not f.is_file():

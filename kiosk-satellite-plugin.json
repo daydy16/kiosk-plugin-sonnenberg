@@ -3,7 +3,7 @@
  "apiVersion": 1,
  "id": "sonnenberg-kiosk",
  "name": "Sonnenberg Kiosk",
- "version": "0.3.0",
+ "version": "0.3.1",
  "minAndroidSdk": 24,
  "minAppVersion": "2026.12.3",
  "description": "Skin and cards for Kiosk Satellite native dashboards: big clock, temperature pills, forecast, light buttons, scenes, music, up next. Files only, no code.",
@@ -269,7 +269,7 @@
      {
       "key": "entity",
       "type": "entity",
-      "name": "Fallback player (used while the kiosk's own player is idle)",
+      "name": "Fallback player",
       "domains": [
        "media_player"
       ]
@@ -374,7 +374,7 @@
      {
       "key": "entity",
       "type": "entity",
-      "name": "Fallback player (used while the kiosk's own player is idle)",
+      "name": "Fallback player",
       "domains": [
        "media_player"
       ]
